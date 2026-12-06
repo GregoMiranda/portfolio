@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Registro de Servicios Jurídicos · demostración con datos simulados</title>
+<link rel="stylesheet" href="../plugin_cm/fontawesome/free/css/all.min.css">
+<link rel="stylesheet" href="../plugin_cm/demo.css">
+<script src="../plugin_cm/jquery/js/jquery-3.3.1.min.js"></script>
+<link rel="stylesheet" href="../plugin_cm/fontawesome/free/css/all.min.css">
+<script src="js/datos_ficticios.js"></script>
+<script>
+// Lo que en el cuadro real hace /rsj/index.jsp: cambiar de página
+function cargar_pagina(codigo) { location.href = (codigo == 2 ? "detalle.html?codigo=2" : "resumen.html?codigo=1"); }
+</script>
+</head>
+<body id="pagina" class="demo">
+<header class="demo-barra">
+  <a class="demo-volver" href="../../index.html#rsj"><i class="fa-solid fa-arrow-left"></i><span>Portfolio</span></a>
+  <div class="demo-titulo">Registro de Servicios Jurídicos</div>
+  <nav class="demo-pestanas"><a href="resumen.html?codigo=1">Resumen</a><a href="detalle.html?codigo=2" class="actual" aria-current="page">Detalle</a></nav>
+  <div class="demo-aviso" title="Todos los nombres, importes y fechas son simulados. La aplicación es la real."><i class="fa-solid fa-flask"></i> Demostración · datos simulados</div>
+</header>
+<div id="ajaxContent">
+<!-- Iconos, animación de “cargando” y estilos del RSJ -->
+<link rel="stylesheet" href="../plugin_cm/fontawesome/free/css/all.min.css">
+<link rel="stylesheet" href="../plugin_cm/preloader.css" type="text/css" media="screen" />
+<!-- Calendario de los filtros de fecha de la tabla (el mismo que en NOE) -->
+<link rel="stylesheet" href="../plugin_cm/range_datepicker/bootstrap-datepicker3.standalone.min.css" type="text/css" />
+<link rel="stylesheet" href="css/rsj.css" type="text/css" />
+
+<!-- jQuery ya lo carga /rsj/index.jsp. bootstrap-datepicker (calendario de los filtros de fecha), JSZip + excel.js (Excel), tabla.js (la tabla), selector.js (selector de estado), config.js, comun.js y detalle.js: en este orden -->
+<script src="../plugin_cm/datatables/js/plugins/jszip.min.js"></script>
+<script src="../plugin_cm/range_datepicker/bootstrap-datepicker.min.js" charset="UTF-8"></script>
+<script src="../plugin_cm/range_datepicker/bootstrap-datepicker.es.min.js" charset="UTF-8"></script>
+<script src="js/excel.js"></script>
+<script src="js/tabla.js"></script>
+<script src="js/selector.js"></script>
+<script src="js/config.js"></script>
+<script src="js/comun.js"></script>
+<script src="js/detalle.js"></script>
+
+<!-- Animación de “cargando” mientras llegan los datos (RSJ.cargando en comun.js) -->
+<div id="cuerpo" class="preloader" style="position:fixed;">
+  <div class="preloader-container"><div class="preloader-animation"></div></div>
+</div>
+
+<div class="web">
+
+  <!-- Cabecera fija -->
+  <div class="fijo" id="fijo">
+    <header class="cab">
+      <img src="../plugin_cm/image/La Rioja_color.png" alt="Gobierno de La Rioja">
+      <div class="cab-titulo">
+        <h1>Detalle de expedientes</h1>
+        <p>Dirección General de los Servicios Jurídicos · Servicio Jurídico General · Registro de Servicios Jurídicos</p>
+      </div>
+      <div class="filtros">
+        <div>
+          <label>Estado</label>
+          <div id="f_est"></div>
+        </div>
+        <button type="button" class="btn-detalle" id="ver_resumen" title="Volver a las gráficas"><i class="fa-solid fa-chart-column"></i> Resumen</button>
+        
+      </div>
+    </header>
+    <div class="aviso-error">No ha sido posible cargar los datos en este momento. Inténtelo de nuevo más tarde.</div>
+  </div>
+
+  <!-- Cifras de lo que se ve en la tabla -->
+  <div class="cifras" aria-live="polite">
+    <div class="cifra"><i class="fa-solid fa-folder-open"></i><b id="c_total">0</b><span>Expedientes</span></div>
+    <div class="cifra"><i class="fa-solid fa-hourglass-half"></i><b id="c_tramite">0</b><span>En trámite</span></div>
+    <div class="cifra"><i class="fa-solid fa-circle-check"></i><b id="c_concluidos">0</b><span>Concluidos</span></div>
+    <div class="cifra"><i class="fa-solid fa-scale-balanced"></i><b id="c_cuantia">0</b><span>Cuantía reclamada</span></div>
+  </div>
+
+  <!-- La tabla: js/tabla.js la construye dentro de <div id="expedientes"> con las columnas de COLUMNAS (detalle.js) -->
+  <section class="bloque" id="bloque_expedientes">
+    <div class="bloque-titulo">
+      Expedientes
+      <span class="ico"><i class="fa-solid fa-table-list"></i></span>
+    </div>
+    <p class="pista"><i class="fa-solid fa-circle-info"></i><span>Pulse un expediente para ver su ficha completa. Use <i class="fa-solid fa-filter"></i> en cada columna para filtrar, los encabezados para ordenar y la caja de búsqueda para encontrar un número, un demandante o cualquier palabra del asunto.</span></p>
+    <div id="expedientes"></div>
+  </section>
+
+  <footer class="nota">
+    <div>
+      <b>Nota metodológica</b>
+      <ul>
+        <li>Fuente: <span class="fuente"><span class="n1">Dirección General de los Servicios Jurídicos</span><span class="n1">Servicio Jurídico General</span><span class="n2">Registro de Servicios Jurídicos</span><span class="n3">Gobierno de La Rioja</span></span></li>
+        <li id="n_situacion"></li>
+        <li>El botón <b>Excel</b> descarga todos los expedientes que se ven con los filtros aplicados (no sólo la página actual), con los textos completos.</li>
+        <li id="n_generado"></li>
+      </ul>
+    </div>
+  </footer>
+
+</div>
+
+</div>
+
+</body>
+</html>

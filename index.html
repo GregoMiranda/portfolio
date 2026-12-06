@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gregorio Miranda Ferreira · Aplicaciones de datos públicos</title>
+<meta name="description" content="Portfolio de Gregorio Miranda Ferreira: aplicaciones de datos para el Gobierno de La Rioja. Una biblioteca en 3D (gemelo digital), La Rioja en cifras, elecciones, transparencia y cuadros de mando.">
+<meta name="theme-color" content="#0f2742">
+<link rel="stylesheet" href="css/fuentes.css?v=20261206e">
+<link rel="stylesheet" href="css/portfolio.css?v=20261206h">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a1419'/%3E%3Cpath d='M8 23V13M14 23V9M20 23v-7M26 23V6' stroke='%23a6e04a' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-izq" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-der" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-fuera" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-matraz" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3M7.5 15h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-pausa" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-telefono" viewBox="0 0 24 24"><path d="M6.6 3.5h2.8l1.4 4.2-2 1.4a12 12 0 0 0 6.1 6.1l1.4-2 4.2 1.4v2.8a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-correo" viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+</svg>
+
+<nav class="nav" id="nav" aria-label="Secciones">
+  <a class="marca" href="#inicio"><b>Gregorio Miranda Ferreira</b></a>
+  <ul>
+    <li><a href="#sala">Sala 3D</a></li>
+    <li><a href="#trabajos">Trabajos</a></li>
+    <li><a href="#forma">Cómo trabajo</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- ============================== Portada: La Rioja en 3D ============================== -->
+<header class="portada" id="inicio">
+  <canvas id="mapa3d" aria-label="Mapa en 3D de los 174 municipios de La Rioja; la altura de cada uno es su población"></canvas>
+  <div class="envoltura portada-texto">
+    <span class="antetitulo">Kaixo · Portfolio 2026</span>
+    <h1>Datos públicos, claros y al alcance de todos.</h1>
+    <p class="entradilla">Soy <strong>Gregorio Miranda Ferreira</strong>. Con mi equipo diseño y construyo aplicaciones de datos para el Gobierno de La&nbsp;Rioja: portales para la ciudadanía, cuadros de mando para dirección y el gemelo digital de una biblioteca que se puede recorrer en 3D.</p>
+    <div class="acciones">
+      <a class="boton boton-lima" href="#sala">Entrar en la sala 3D <svg><use href="#i-flecha"/></svg></a>
+      <a class="boton boton-borde" href="#trabajos">Ver los trabajos</a>
+    </div>
+  </div>
+  <div class="mapa-leyenda"><b>La&nbsp;Rioja, municipio a municipio</b>La altura es la población · INE 2026<br>Límites oficiales de IDERioja · pasa el ratón por el mapa</div>
+  <div class="mapa-globo" id="mapaGlobo" role="status" aria-live="polite"></div>
+  <a class="bajar" href="#sala" aria-label="Bajar a la sala 3D">Bajar<i></i></a>
+</header>
+
+<section class="cifras" aria-label="Algunas cifras">
+  <ul class="envoltura">
+    <li class="revelar"><b data-cuenta="75000" data-antes="+">+75.000</b><span>libros colocados en su balda real en la biblioteca 3D</span></li>
+    <li class="revelar retraso-1"><b data-cuenta="279">279</b><span>indicadores públicos actualizados automáticamente cada noche</span></li>
+    <li class="revelar retraso-2"><b data-cuenta="174">174</b><span>municipios en los mapas de elecciones y de La&nbsp;Rioja en cifras</span></li>
+    <li class="revelar retraso-3"><b>0</b><span>datos personales en esta web: las demos internas usan datos simulados</span></li>
+  </ul>
+</section>
+
+<!-- ============================== Sala 3D: los trabajos en círculo ============================== -->
+<section class="seccion sala" id="sala">
+  <div class="envoltura">
+    <div class="cabecera-seccion">
+      <div>
+        <span class="antetitulo revelar">La sala</span>
+        <h2 class="revelar retraso-1">Doce pantallas, un mismo oficio.</h2>
+      </div>
+      <p class="revelar retraso-2">Arrastra para girar la sala y pulsa cualquier pantalla para bajar a su trabajo. Todo lo que ves está en uso en el Gobierno de La&nbsp;Rioja.</p>
+    </div>
+  </div>
+  <div class="sala-escena revelar" id="salaEscena">
+    <canvas id="sala3d" aria-label="Galería circular en 3D con capturas de los trabajos"></canvas>
+  </div>
+  <div class="envoltura sala-pie">
+    <div class="sala-actual" aria-live="polite"><small id="salaTipo">&nbsp;</small><strong id="salaTitulo">&nbsp;</strong></div>
+    <div class="sala-mandos">
+      <span class="sala-ayuda">Arrastra o usa las flechas</span>
+      <button class="redondo" id="salaAnt" type="button" aria-label="Pantalla anterior"><svg><use href="#i-izq"/></svg></button>
+      <button class="redondo" id="salaSig" type="button" aria-label="Pantalla siguiente"><svg><use href="#i-der"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== Trabajos ============================== -->
+<section class="seccion papel" id="trabajos">
+  <div class="envoltura">
+    <div class="cabecera-seccion">
+      <div>
+        <span class="antetitulo revelar">Trabajos recientes</span>
+        <h2 class="revelar retraso-1">Del dato sin contexto a una gestión pública transparente.</h2>
+      </div>
+      <ul class="indice-trabajos revelar retraso-2">
+        <li><a href="#biblioteca"><b>4</b><span><strong>Aplicaciones públicas</strong>Acceso libre desde cualquier dispositivo</span></a></li>
+        <li><a href="#rsj"><b>2</b><span><strong>Cuadros de mando internos</strong>Para probar aquí, con datos simulados</span></a></li>
+        <li><a href="#plataforma"><b>3</b><span><strong>Herramientas de la plataforma</strong>Informes, ChatBI y análisis libre</span></a></li>
+      </ul>
+    </div>
+
+    <!-- 01 Biblioteca 3D -->
+    <article class="trabajo" id="biblioteca">
+      <div class="trabajo-texto revelar">
+        <div class="trabajo-num">01 <span class="sello sello-publico">Público</span></div>
+        <h3>Biblioteca de La&nbsp;Rioja en 3D<small>Un gemelo digital de la sala de préstamo, estantería a estantería, en el navegador</small></h3>
+        <p>Es un gemelo digital de la sala de préstamo de la Biblioteca de La&nbsp;Rioja: se reconstruyó en 3D a partir de sus planos y fotos, y se actualiza con los datos reales de la biblioteca. Cada libro del catálogo está en la balda donde lo tienen los bibliotecarios. Buscas un título y la cámara vuela hasta él. El libro sale de la estantería con su portada real y te dice si está disponible.</p>
+        <ul class="puntos">
+          <li><b>Más de 75.000 libros</b> colocados por su signatura en 1.628 huecos, con una sola consulta a Oracle cada mañana. Antes eran unas 1.700 consultas.</li>
+          <li><b>Buscador</b> por título, autor o signatura. Ficha con sinopsis, ISBN, enlace al catálogo y lectura de las primeras páginas.</li>
+          <li><b>Gemelo digital, no maqueta.</b> El edificio es fijo, pero su contenido no: cada mañana se recoloca la colección según el catálogo, y en cada consulta se pregunta en el momento si el libro está prestado.</li>
+          <li><b>Disponibilidad en vivo</b> desde el API del catálogo, sin exponer credenciales en el navegador.</li>
+          <li><b>Visita virtual guiada</b>, seis vistas y personas animadas leyendo, paseando y buscando libros.</li>
+          <li>Luz y sombras calculadas, sin nada pintado a mano. Plantas y detalles generados con semilla fija y memoria estable en sesiones largas.</li>
+        </ul>
+        <ul class="tecnicas"><li>Three.js</li><li>WebGL</li><li>Modelos GLB</li><li>Oracle</li><li>Pentaho Data Integration</li><li>API del catálogo</li></ul>
+        <div class="acciones">
+          <a class="boton boton-oscuro" href="https://bi.larioja.org/pentaho/biblioteca/3D/index.html" target="_blank" rel="noopener">Entrar en la biblioteca <svg><use href="#i-fuera"/></svg></a>
+        </div>
+      </div>
+      <div class="escaparate revelar retraso-1">
+        <div class="marco marco-video">
+          <div class="marco-barra"><i></i><i></i><i></i><span>bi.larioja.org/pentaho/biblioteca/3D</span></div>
+          <video src="video/biblioteca_3d.mp4" poster="video/biblioteca_3d.jpg" muted loop playsinline preload="none" controls aria-label="Vídeo: recorrido por la sala y búsqueda de La sonrisa rota"></video>
+        </div>
+        <div class="tira" data-galeria="biblioteca">
+          <button type="button" data-src="img/captura/biblioteca_sonrisa_1.jpg" data-pie="1 · Buscas “la sonrisa r” y la cámara vuela hacia su estantería"><img src="img/captura/biblioteca_sonrisa_1.jpg" alt="Vista aérea de la sala con el libro localizado" loading="lazy"></button>
+          <button type="button" data-src="img/captura/biblioteca_sonrisa_2.jpg" data-pie="2 · El libro sale de su balda con la portada real"><img src="img/captura/biblioteca_sonrisa_2.jpg" alt="El libro sale de la estantería" loading="lazy"></button>
+          <button type="button" data-src="img/captura/biblioteca_sonrisa_3.jpg" data-pie="3 · Disponibilidad en vivo del catálogo"><img src="img/captura/biblioteca_sonrisa_3.jpg" alt="Aviso de libro disponible" loading="lazy"></button>
+          <button type="button" data-src="img/captura/biblioteca_sonrisa_4.jpg" data-pie="4 · Ficha con sinopsis, ISBN y primeras páginas"><img src="img/captura/biblioteca_sonrisa_4.jpg" alt="Ficha del libro con sinopsis" loading="lazy"></button>
+        </div>
+        <div class="pie-tira"><span>Buscar</span><span>Volar al libro</span><span>¿Está libre?</span><span>Ficha</span></div>
+      </div>
+    </article>
+
+    <!-- 02 La Rioja en cifras -->
+    <article class="trabajo al-reves" id="argo">
+      <div class="trabajo-texto revelar">
+        <div class="trabajo-num">02 <span class="sello sello-publico">Público</span></div>
+        <h3>La&nbsp;Rioja en cifras<small>La comunidad frente a España, las demás comunidades y Europa</small></h3>
+        <p>Un escaparate público con nueve temas: empleo, demografía, competitividad, innovación, sociedad digital, comercio exterior, territorio, servicios públicos y agenda social. Usa solo estadística oficial y agregada, y se actualiza sola cada noche.</p>
+        <ul class="puntos">
+          <li><b>279 indicadores</b> descritos en un catálogo YAML por tema. Un cargador en Python los trae del INE, Eurostat, el SEPE, DataComex, DataInvex, Red Eléctrica y EDUCAbase.</li>
+          <li><b>Mantenimiento automatizado:</b> detecta las tablas nuevas del INE, pone un plazo máximo a cada fuente y manda un aviso semanal por correo si algún dato se retrasa.</li>
+          <li>Mapas de municipios, comunidades y regiones europeas, rankings y evoluciones. Cada página tiene una ficha de fuentes y notas, un informe PDF y descarga en Excel.</li>
+        </ul>
+        <ul class="tecnicas"><li>Python</li><li>Oracle</li><li>JSP con caché</li><li>ECharts 6</li><li>APIs del INE y Eurostat</li><li>GeoJSON</li></ul>
+        <div class="acciones">
+          <a class="boton boton-oscuro" href="https://bi.larioja.org/pentaho/argo/index.html" target="_blank" rel="noopener">Abrir La&nbsp;Rioja en cifras <svg><use href="#i-fuera"/></svg></a>
+        </div>
+      </div>
+      <div class="escaparate revelar retraso-1">
+        <div class="marco" data-galeria="argo" data-src="img/captura/argo_portada.jpg" data-pie="Portada: un panel por tema con tres cifras comparadas y una gráfica">
+          <div class="marco-barra"><i></i><i></i><i></i><span>bi.larioja.org/pentaho/argo</span></div>
+          <img src="img/captura/argo_portada.jpg" alt="Portada de La Rioja en cifras" loading="lazy">
+        </div>
+        <div class="tira" data-galeria="argo">
+          <button type="button" data-src="img/captura/argo_territorio.jpg" data-pie="Territorio: vivienda, energía y movilidad frente a España y las comunidades vecinas"><img src="img/captura/argo_territorio.jpg" alt="Tema Territorio" loading="lazy"></button>
+          <button type="button" data-src="img/captura/argo_empleo.jpg" data-pie="Empleo: paro, afiliación, contratos y tasas"><img src="img/captura/argo_empleo.jpg" alt="Tema Empleo" loading="lazy"></button>
+        </div>
+      </div>
+    </article>
+
+    <!-- 03 Elecciones -->
+    <article class="trabajo" id="elecciones">
+      <div class="trabajo-texto revelar">
+        <div class="trabajo-num">03 <span class="sello sello-publico">Público</span></div>
+        <h3>Elecciones al Parlamento de La&nbsp;Rioja<small>La noche electoral y todo lo que viene después</small></h3>
+        <p>La web de las elecciones autonómicas. Durante la jornada muestra la apertura de mesas y la participación. En cuanto llega el escrutinio, enseña los resultados. Después quedan herramientas para entender el reparto.</p>
+        <ul class="puntos">
+          <li><b>Hemiciclo y rosco</b> con los colores oficiales de cada candidatura, y comparación con la convocatoria anterior.</li>
+          <li><b>Pactómetro</b> para formar mayorías y <b>simulador D’Hondt</b> para cambiar votos, barrera y escaños y ver cómo cambia el Parlamento.</li>
+          <li>Resultados de los 174 municipios y por mesa, histórico de convocatorias y avances, y un widget para insertar en otras webs.</li>
+          <li>Preparada para la noche de más tráfico del año. Cada pantalla tiene su manual en PDF y su vídeo de ayuda narrado.</li>
+        </ul>
+        <ul class="tecnicas"><li>JSP</li><li>Oracle</li><li>ECharts</li><li>SVG</li><li>Accesibilidad</li><li>Vídeos de ayuda</li></ul>
+        <div class="acciones">
+          <a class="boton boton-oscuro" href="https://bi.larioja.org/pentaho/elecciones_lr_nuevo/portal.html" target="_blank" rel="noopener">Abrir elecciones <svg><use href="#i-fuera"/></svg></a>
+        </div>
+        <p class="nota-captura">Las capturas son del entorno de pruebas, con resultados de ejemplo.</p>
+      </div>
+      <div class="escaparate revelar retraso-1">
+        <div class="marco" data-galeria="elecciones" data-src="img/captura/elecciones_hemiciclo.jpg" data-pie="Distribución de escaños: hemiciclo, tabla y comparación con 2019">
+          <div class="marco-barra"><i></i><i></i><i></i><span>Elecciones al Parlamento de La Rioja</span></div>
+          <img src="img/captura/elecciones_hemiciclo.jpg" alt="Hemiciclo con la distribución de escaños" loading="lazy">
+        </div>
+        <div class="tira" data-galeria="elecciones">
+          <button type="button" data-src="img/captura/elecciones_portal.jpg" data-pie="Portada de la noche electoral"><img src="img/captura/elecciones_portal.jpg" alt="Portada" loading="lazy"></button>
+          <button type="button" data-src="img/captura/elecciones_pactometro.jpg" data-pie="Pactómetro: a favor, en contra, abstención"><img src="img/captura/elecciones_pactometro.jpg" alt="Pactómetro" loading="lazy"></button>
+          <button type="button" data-src="img/captura/elecciones_simulador.jpg" data-pie="Simulador de la ley D’Hondt"><img src="img/captura/elecciones_simulador.jpg" alt="Simulador D'Hondt" loading="lazy"></button>
+          <button type="button" data-src="img/captura/elecciones_municipios.jpg" data-pie="Resultados por municipio y por mesa"><img src="img/captura/elecciones_municipios.jpg" alt="Resultados por municipios" loading="lazy"></button>
+        </div>
+        <div class="pie-tira"><span>Portada</span><span>Pactómetro</span><span>D’Hondt</span><span>Municipios</span></div>
+      </div>
+    </article>
+
+    <!-- 04 Transparencia -->
+    <article class="trabajo al-reves" id="transparencia">
+      <div class="trabajo-texto revelar">
+        <div class="trabajo-num">04 <span class="sello sello-publico">Público</span></div>
+        <h3>Portal de Transparencia<small>Indicadores de publicidad activa</small></h3>
+        <p>El estado de la publicidad activa del Gobierno de un vistazo: qué se publica, quién lo publica y si está al día. Las tarjetas filtran el catálogo y las gráficas. Cada indicador tiene su ficha con fechas, periodicidad, evolución y documentos.</p>
+        <ul class="puntos">
+          <li><b>113 indicadores y 1.169 documentos</b>, explorables por categoría, unidad, materia, eje de gobierno o periodicidad.</li>
+          <li>Semáforo de actualización: al día, continua o pendiente de actualizar.</li>
+          <li>Tabla con filtros en cada columna, búsqueda, orden y Excel. Manual en PDF y vídeo de ayuda.</li>
+        </ul>
+        <ul class="tecnicas"><li>JSP</li><li>Oracle</li><li>ECharts</li><li>Componente de tabla propio</li><li>Excel en el navegador</li></ul>
+        <div class="acciones">
+          <a class="boton boton-oscuro" href="https://bi.larioja.org/pentaho/transparencia/resumen/web/index.jsp" target="_blank" rel="noopener">Abrir transparencia <svg><use href="#i-fuera"/></svg></a>
+        </div>
+      </div>
+      <div class="escaparate revelar retraso-1">
+        <div class="marco" data-galeria="transparencia" data-src="img/captura/transparencia.jpg" data-pie="Portal de Transparencia: indicadores de publicidad activa">
+          <div class="marco-barra"><i></i><i></i><i></i><span>bi.larioja.org/pentaho/transparencia</span></div>
+          <img src="img/captura/transparencia.jpg" alt="Portal de Transparencia" loading="lazy">
+        </div>
+      </div>
+    </article>
+
+    <!-- 05 RSJ (demo) -->
+    <article class="trabajo" id="rsj">
+      <div class="trabajo-texto revelar">
+        <div class="trabajo-num">05 <span class="sello sello-demo"><svg width="12" height="12"><use href="#i-matraz"/></svg> Demo · datos simulados</span></div>
+        <h3>Registro de Servicios Jurídicos<small>Cuadro de mando interno para los Servicios Jurídicos</small></h3>
+        <p>Todos los pleitos de la Comunidad en una pantalla. El resumen tiene gráficas que filtran toda la página al pulsarlas. El detalle muestra cada expediente con su ficha, sus partes y sus documentos. La demo usa el código real, con un servidor simulado que inventa los expedientes en tu navegador.</p>
+        <ul class="puntos">
+          <li><b>Una sola lectura</b> de Oracle. A partir de ahí, los filtros, las gráficas, la tabla y el Excel se calculan en el navegador.</li>
+          <li><b>Rápido de verdad:</b> JSON escrito en streaming y comprimido, caché que se rehace en segundo plano y detalle precargado mientras miras el resumen.</li>
+          <li>Duración habitual (mediana), entradas y salidas por año y selectores múltiples por estado, letrado y jurisdicción.</li>
+        </ul>
+        <ul class="tecnicas"><li>JSP</li><li>Oracle</li><li>ECharts</li><li>Gzip</li><li>Excel con membrete</li></ul>
+        <div class="acciones">
+          <a class="boton boton-oscuro" href="demos/rsj/resumen.html?codigo=1">Probar la demo <svg><use href="#i-flecha"/></svg></a>
+          <a class="boton boton-claro" href="demos/rsj/detalle.html?codigo=2">Ir al detalle</a>
+        </div>
+      </div>
+      <div class="escaparate revelar retraso-1">
+        <div class="marco" data-galeria="rsj" data-src="img/captura/demo_rsj_resumen.jpg" data-pie="Resumen de expedientes (datos simulados)">
+          <div class="marco-barra"><i></i><i></i><i></i><span>Demostración · datos simulados</span></div>
+          <img src="img/captura/demo_rsj_resumen.jpg" alt="Resumen de expedientes con datos simulados" loading="lazy">
+        </div>
+        <div class="tira" data-galeria="rsj">
+          <button type="button" data-src="img/captura/demo_rsj_detalle.jpg" data-pie="Detalle de expedientes (datos simulados)"><img src="img/captura/demo_rsj_detalle.jpg" alt="Detalle de expedientes" loading="lazy"></button>
+        </div>
+      </div>
+    </article>
+
+    <!-- 06 Ayudas agricultura (demo) -->
+    <article class="trabajo al-reves" id="ayudas">
+      <div class="trabajo-texto revelar">
+        <div class="trabajo-num">06 <span class="sello sello-demo"><svg width="12" height="12"><use href="#i-matraz"/></svg> Demo · datos simulados</span></div>
+        <h3>Ayudas de agricultura<small>Cuadro para la dirección de Agricultura</small></h3>
+        <p>Cuánto se paga, a cuántos beneficiarios y de dónde sale el dinero: Unión Europea, Ministerio o Comunidad. Pulsas una ayuda y su evolución aparece debajo. Se usa en cualquier pantalla, desde el portátil del despacho al móvil.</p>
+        <ul class="puntos">
+          <li><b>De 4,4 a 1,5 segundos:</b> una sola consulta con GROUPING SETS sustituye a las del cuadro anterior, y las respuestas se guardan en caché durante el día.</li>
+          <li>Nueve filtros, tabla a todo el ancho con barras de importe y dos gráficas que siguen a la selección.</li>
+          <li>Descargas cuidadas en Excel y PDF con membrete, y CSV para quien quiera seguir trabajando los datos.</li>
+        </ul>
+        <ul class="tecnicas"><li>JSP</li><li>Oracle</li><li>SQL analítico</li><li>ECharts</li><li>pdfmake</li></ul>
+        <div class="acciones">
+          <a class="boton boton-oscuro" href="demos/ayudas/index.html">Probar la demo <svg><use href="#i-flecha"/></svg></a>
+        </div>
+      </div>
+      <div class="escaparate revelar retraso-1">
+        <div class="marco" data-galeria="ayudas" data-src="img/captura/demo_ayudas.jpg" data-pie="Resumen de ayudas de agricultura (datos simulados)">
+          <div class="marco-barra"><i></i><i></i><i></i><span>Demostración · datos simulados</span></div>
+          <img src="img/captura/demo_ayudas.jpg" alt="Resumen de ayudas con datos simulados" loading="lazy">
+        </div>
+      </div>
+    </article>
+
+    <!-- Plataforma -->
+    <div class="plataforma revelar" id="plataforma" style="scroll-margin-top:70px">
+      <span class="antetitulo">Y debajo, la plataforma</span>
+      <h3>Diseñadas por mí para que cada equipo haga sus informes.</h3>
+      <p>De la idea al código: tres piezas internas que comparten componentes (tablas, gráficas, Excel y PDF) y se definen con ficheros de texto en vez de programar cada vez. Las capturas usan los presupuestos y un informe de ejemplo.</p>
+      <div class="tarjetas" data-galeria="plataforma">
+        <div class="tarjeta"><button type="button" data-src="img/captura/informes.jpg" data-pie="Motor de informes: un informe de ejemplo"><img src="img/captura/informes.jpg" alt="Motor de informes" loading="lazy"></button>
+          <div><h4>Motor de informes</h4><p>Sustituye a Pentaho Report Designer: cada informe es un fichero YAML. Tiene editor con vista previa, consejos para mejorar la SQL, PDF y Excel en el navegador y envíos programados por correo.</p></div></div>
+        <div class="tarjeta"><button type="button" data-src="img/captura/chatbi_respuesta.jpg" data-pie="ChatBI: pregunta en castellano y respuesta con cifra, gráfica y tabla"><img src="img/captura/chatbi_respuesta.jpg" alt="ChatBI" loading="lazy"></button>
+          <div><h4>ChatBI, sin IA</h4><p>Preguntas en castellano y, mientras escribes, la pregunta se convierte en etiquetas que se pueden cambiar. Lo que ves en las etiquetas es exactamente lo que se consulta, con un usuario de solo lectura.</p></div></div>
+        <div class="tarjeta"><button type="button" data-src="img/captura/analisis_libre.jpg" data-pie="Análisis libre de los presupuestos"><img src="img/captura/analisis_libre.jpg" alt="Análisis libre" loading="lazy"></button>
+          <div><h4>Análisis libre</h4><p>Tablas dinámicas con gráficas sobre ficheros comprimidos. Cada usuario guarda sus propias consultas y las exporta a Excel o PDF.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== Forma de trabajar ============================== -->
+<section class="seccion" id="forma">
+  <div class="envoltura">
+    <div class="cabecera-seccion">
+      <div>
+        <span class="antetitulo revelar">Cómo trabajo</span>
+        <h2 class="revelar retraso-1">Bien hecho, seguro y fácil de mantener.</h2>
+      </div>
+      <p class="revelar retraso-2">Las mismas reglas en una biblioteca 3D y en un cuadro de mando. Por eso las aplicaciones siguen vivas cuando cambia el equipo.</p>
+    </div>
+    <div class="principios revelar">
+      <div class="principio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3 7 4-14 3 7h4"/></svg>
+        <h4>Medir antes de cambiar</h4><p>Cada mejora de rendimiento se mide antes y después. Así, la carga de la biblioteca 3D pasó de 1.700 consultas a una sola, y el cuadro de ayudas responde en 1,5 segundos en lugar de 4,4.</p></div>
+      <div class="principio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M4.2 7.5l2.6 1.5M17.2 15l2.6 1.5M4.2 16.5l2.6-1.5M17.2 9l2.6-1.5"/><circle cx="12" cy="12" r="3.2"/></svg>
+        <h4>Mantenimiento automatizado</h4><p>Cargas que detectan automáticamente las tablas nuevas, plazos máximos por fuente y avisos por correo cuando algo se retrasa. Un dato caducado acaba con la confianza en una web.</p></div>
+      <div class="principio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 10h16M10 10v10"/></svg>
+        <h4>Configuración, no código</h4><p>Catálogos YAML, ficheros de configuración y componentes comunes de tabla, gráfica y Excel. Para añadir un indicador o un informe no hace falta programar: basta con describirlo en un fichero de configuración.</p></div>
+      <div class="principio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.4 8.3-8 9-4.6-.7-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg>
+        <h4>Seguro por diseño</h4><p>Solo lectura en las bases de datos, consultas con variables enlazadas, definiciones fuera del alcance del navegador y credenciales en el servidor.</p></div>
+      <div class="principio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h11l5 5v9a1 1 0 0 1-1 1H4z"/><path d="M8 13h8M8 17h5"/></svg>
+        <h4>Documentado para quien llega</h4><p>Un manual en PDF por pantalla, vídeos de ayuda narrados y una guía de mantenimiento en cada carpeta, todo generado de forma automática para que esté siempre al día.</p></div>
+      <div class="principio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1 1.3 2.2 2 3.5 2s2.5-.7 3.5-2M9 9.5h.01M15 9.5h.01"/></svg>
+        <h4>Pensado para quien lo necesita</h4><p>Diseño sobrio, colores accesibles para personas con daltonismo, adaptado al móvil y sin tecnicismos.</p></div>
+    </div>
+    <dl class="pila revelar">
+      <dt>Datos</dt><dd>Oracle 19 · SQL analítico · Pentaho Data Integration · Apache Hop · Python (cargadores, APIs del INE y Eurostat, PC-Axis)</dd>
+      <dt>Servidor</dt><dd>Java · JSP · Tomcat · Pentaho Server · Linux (RHEL) · seguridad con roles y CAS</dd>
+      <dt>Navegador</dt><dd>JavaScript · Three.js / WebGL · ECharts · SVG · CSS moderno · exportación a Excel y PDF en cliente</dd>
+      <dt>Oficio</dt><dd>Diseño de interfaces · visualización de datos · rendimiento · accesibilidad · manuales y vídeos de ayuda</dd>
+    </dl>
+    <div class="proximo revelar">
+      <span class="antetitulo">Lo que viene</span>
+      <h3>Más allá de Pentaho: más potencia y más seguridad.</h3>
+      <p>El siguiente paso ya está en marcha: las aplicaciones dejan Pentaho y pasan a un servidor nuevo, más potente, con versiones actuales de todo el software y más protegido.</p>
+      <ul>
+        <li><b>Versiones actuales y al día.</b> Tomcat 11 y Java 21 sobre Red Hat Enterprise Linux 9, con sus actualizaciones de seguridad, y sin la consola ni los complementos de Pentaho que no se usan.</li>
+        <li><b>Acceso con certificado.</b> La identidad la da el certificado digital y los permisos salen de roles en la base de datos, revisables por aplicación y por persona.</li>
+        <li><b>Solo se publica lo que está en el menú.</b> Cada carpeta se sirve si figura en el catálogo de aplicaciones; lo demás no existe para el navegador.</li>
+        <li><b>Cargas con Apache Hop.</b> Las mismas cargas nocturnas, con una herramienta abierta y al día, versionadas y fáciles de probar.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== Contacto ============================== -->
+<section class="contacto" id="contacto">
+  <div class="envoltura">
+    <span class="antetitulo revelar">Contacto</span>
+    <h2 class="revelar retraso-1">¿Hablamos?<br><em>Mila esker</em> por tu tiempo.</h2>
+    <p class="revelar retraso-2">Si alguno de estos trabajos encaja con lo que buscáis, estaré encantado de contaros cómo está hecho.</p>
+    <div class="acciones revelar retraso-3">
+      <a class="boton boton-lima" href="mailto:gregorio.miranda@gmail.com"><svg><use href="#i-correo"/></svg> gregorio.miranda@gmail.com</a>
+      <a class="boton boton-borde" href="tel:+34666012402"><svg><use href="#i-telefono"/></svg> 666&nbsp;01&nbsp;24&nbsp;02</a>
+      <a class="boton boton-borde" href="#inicio">Volver arriba</a>
+    </div>
+  </div>
+</section>
+
+<footer class="pie">
+  <div class="envoltura">
+    <p>Trabajos hechos con mi equipo para el Gobierno de La&nbsp;Rioja. Las aplicaciones públicas se enlazan tal cual. Las demos internas usan el código real con datos simulados: ningún nombre, expediente ni importe es real.</p>
+    <p>Límites municipales: IDERioja · Población: INE</p>
+  </div>
+</footer>
+
+<!-- Visor de capturas -->
+<div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Captura ampliada" hidden>
+  <img alt="">
+  <div class="visor-pie"></div>
+  <button class="redondo visor-cerrar" type="button" aria-label="Cerrar"><svg><use href="#i-cerrar"/></svg></button>
+  <button class="redondo visor-ant" type="button" aria-label="Anterior"><svg><use href="#i-izq"/></svg></button>
+  <button class="redondo visor-sig" type="button" aria-label="Siguiente"><svg><use href="#i-der"/></svg></button>
+</div>
+
+<script src="lib/three.min.js"></script>
+<script src="js/pagina.js?v=20261206f"></script>
+<script src="datos/rioja.js?v=20261206e"></script>
+<script>if (location.protocol === "file:") document.write('<script src="js/capturas_sala.js?v=20261206e"><\/script>');</script>
+<script src="js/mapa3d.js?v=20261206e"></script>
+<script src="js/sala3d.js?v=20261206f"></script>
+</body>
+</html>

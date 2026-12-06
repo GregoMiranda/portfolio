@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ayudas de agricultura · demostración con datos simulados</title>
+<link rel="stylesheet" href="../plugin_cm/fontawesome/free/css/all.min.css">
+<link rel="stylesheet" href="../plugin_cm/demo.css">
+<script src="../plugin_cm/jquery/js/jquery-3.3.1.min.js"></script>
+<script src="js/datos_ficticios.js"></script>
+</head>
+<body id="pagina" class="demo">
+<header class="demo-barra">
+  <a class="demo-volver" href="../../index.html#ayudas"><i class="fa-solid fa-arrow-left"></i><span>Portfolio</span></a>
+  <div class="demo-titulo">Ayudas de agricultura</div>
+  <nav class="demo-pestanas"><a href="index.html" class="actual" aria-current="page">Resumen de ayudas</a></nav>
+  <div class="demo-aviso" title="Todos los nombres, importes y fechas son simulados. La aplicación es la real."><i class="fa-solid fa-flask"></i> Demostración · datos simulados</div>
+</header>
+<div id="ajaxContent">
+
+<link rel="stylesheet" href="css/cuadro.css" type="text/css" />
+
+<script src="../plugin_cm/echarts/echarts.min.js"></script>
+<script src="../plugin_cm/datatables/js/plugins/jszip.min.js"></script>
+<script src="js/excel.js"></script>
+<script src="js/tabla.js"></script>
+<script src="js/selector.js"></script>
+<script>
+  var AY_CONTEXTO = "..";   /* AY_CATALOGOS: js/datos_ficticios.js */
+</script>
+<script src="js/config.js"></script>
+<script src="js/exportar.js"></script>
+<script src="js/cuadro.js"></script>
+
+<div class="ay2" id="ay2">
+
+  <!-- Las cifras de lo que se ve en la tabla: cuatro totales y de dónde sale el dinero -->
+  <section class="ay-cifras" id="cifras" aria-live="polite" aria-label="Cifras">
+    <div class="ay-c ay-c-total"><span>Importe total</span><b id="h_total">&nbsp;</b></div>
+    <div class="ay-c"><span>Beneficiarios</span><b id="h_ben">&nbsp;</b></div>
+    <div class="ay-c"><span>Expedientes</span><b id="h_exp">&nbsp;</b></div>
+    <div class="ay-c"><span>Solicitudes de pago</span><b id="h_sol">&nbsp;</b></div>
+    <div class="ay-c-fuentes" id="h_fuentes"></div>
+  </section>
+
+  <!-- Filtros: se pintan desde AY_CONFIG.filtros -->
+  <section class="ay-filtros" id="filtros" aria-label="Filtros"></section>
+
+  <div class="ay-error" id="aviso_error" role="alert" hidden>Los datos no se han podido cargar. Vuelva a intentarlo con el botón “Quitar filtros” o recargando la página.</div>
+
+  <div class="ay-cuerpo">
+
+    <section class="ay-panel ay-panel-tabla" aria-labelledby="tit_tabla">
+      <header class="ay-panel-cab">
+        <h2 id="tit_tabla">Ayudas</h2>
+        <p class="ay-pista"><i class="fa-solid fa-hand-pointer" aria-hidden="true"></i> Pulse una ayuda para ver su evolución en la gráfica de abajo</p>
+      </header>
+      <div id="ay_tabla"></div>
+    </section>
+
+    <div class="ay-graficas">
+      <div class="ay-graficas-cab">
+        <h2>Evolución anual</h2>
+        <span id="et_anio">Ver los años según</span>
+        <div class="ay-pildoras ay-pildoras-anio" id="sel_anio" role="group" aria-labelledby="et_anio"></div>
+      </div>
+
+      <section class="ay-panel ay-grafica" aria-labelledby="tit_grupo">
+        <header class="ay-panel-cab">
+          <h2 id="tit_grupo">Por grupo de ayuda</h2>
+          <div class="ay-pildoras" id="ind_grupo" role="group" aria-label="Indicador"></div>
+          <div class="ay-acciones" data-g="grupo"></div>
+        </header>
+        <div class="ay-lienzo"><div class="ay-chart" id="g_grupo"></div><div class="ay-datos" hidden></div></div>
+      </section>
+
+      <section class="ay-panel ay-grafica ay-grafica-sel" id="panel_ayuda" aria-labelledby="tit_ayuda">
+        <header class="ay-panel-cab">
+          <h2 id="tit_ayuda" title="">Total de ayudas</h2>
+          <button type="button" class="ay-quitar" id="quitar_sel" hidden><i class="fa-solid fa-xmark" aria-hidden="true"></i> Ver el total</button>
+          <div class="ay-acciones" data-g="ayuda"></div>
+        </header>
+        <div class="ay-lienzo"><div class="ay-chart" id="g_ayuda"></div><div class="ay-datos" hidden></div></div>
+      </section>
+    </div>
+  </div>
+</div>
+
+</div>
+
+</body>
+</html>

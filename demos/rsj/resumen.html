@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Registro de Servicios Jurídicos · demostración con datos simulados</title>
+<link rel="stylesheet" href="../plugin_cm/fontawesome/free/css/all.min.css">
+<link rel="stylesheet" href="../plugin_cm/demo.css">
+<script src="../plugin_cm/jquery/js/jquery-3.3.1.min.js"></script>
+<link rel="stylesheet" href="../plugin_cm/fontawesome/free/css/all.min.css">
+<script src="js/datos_ficticios.js"></script>
+<script>
+// Lo que en el cuadro real hace /rsj/index.jsp: cambiar de página
+function cargar_pagina(codigo) { location.href = (codigo == 2 ? "detalle.html?codigo=2" : "resumen.html?codigo=1"); }
+</script>
+</head>
+<body id="pagina" class="demo">
+<header class="demo-barra">
+  <a class="demo-volver" href="../../index.html#rsj"><i class="fa-solid fa-arrow-left"></i><span>Portfolio</span></a>
+  <div class="demo-titulo">Registro de Servicios Jurídicos</div>
+  <nav class="demo-pestanas"><a href="resumen.html?codigo=1" class="actual" aria-current="page">Resumen</a><a href="detalle.html?codigo=2">Detalle</a></nav>
+  <div class="demo-aviso" title="Todos los nombres, importes y fechas son simulados. La aplicación es la real."><i class="fa-solid fa-flask"></i> Demostración · datos simulados</div>
+</header>
+<div id="ajaxContent">
+<!-- Iconos, animación de “cargando” y estilos del RSJ -->
+<link rel="stylesheet" href="../plugin_cm/fontawesome/free/css/all.min.css">
+<link rel="stylesheet" href="../plugin_cm/preloader.css" type="text/css" media="screen" />
+<link rel="stylesheet" href="css/rsj.css" type="text/css" />
+
+<!-- jQuery ya lo carga /rsj/index.jsp. ECharts (gráficas), JSZip + excel.js (Excel), tabla.js (lo necesita comun.js), selector.js (selectores múltiples),
+     config.js (configuración), comun.js (funciones comunes) y resumen.js (esta página): en este orden -->
+<script src="../plugin_cm/echarts/echarts.min.js"></script>
+<script src="../plugin_cm/datatables/js/plugins/jszip.min.js"></script>
+<script src="js/excel.js"></script>
+<script src="js/tabla.js"></script>
+<script src="js/selector.js"></script>
+<script src="js/config.js"></script>
+<script src="js/comun.js"></script>
+<script src="js/resumen.js"></script>
+
+<!-- Animación de “cargando” mientras llegan los datos (RSJ.cargando en comun.js) -->
+<div id="cuerpo" class="preloader" style="position:fixed;">
+  <div class="preloader-container"><div class="preloader-animation"></div></div>
+</div>
+
+<div class="web">
+
+  <!-- Cabecera y filtros: fijos arriba -->
+  <div class="fijo" id="fijo">
+    <header class="cab">
+      <img src="../plugin_cm/image/La Rioja_color.png" alt="Gobierno de La Rioja">
+      <div class="cab-titulo">
+        <h1>Resumen de expedientes</h1>
+        <p>Dirección General de los Servicios Jurídicos · Servicio Jurídico General · Registro de Servicios Jurídicos</p>
+      </div>
+      <div class="filtros">
+        <div>
+          <label>Año</label>
+          <div id="f_anyo"></div>
+        </div>
+        <div>
+          <label>Jurisdicción</label>
+          <div id="f_jur"></div>
+        </div>
+        <div>
+          <label>Letrado</label>
+          <div id="f_let"></div>
+        </div>
+        <div>
+          <label>Estado</label>
+          <div id="f_est"></div>
+        </div>
+        <button type="button" class="btn-detalle" id="ver_detalle" title="Ir a la tabla de expedientes (con los mismos estados)"><i class="fa-solid fa-table-list"></i> Ver detalle</button>
+        
+      </div>
+    </header>
+
+    <div class="aviso-error">No ha sido posible cargar los datos en este momento. Inténtelo de nuevo más tarde.</div>
+
+    <!-- Filtros activos -->
+    <div class="activos" id="activos" aria-live="polite"></div>
+  </div>
+
+  <!-- Cifras principales (pintarCifras en resumen.js) -->
+  <section class="heroe" aria-live="polite">
+    <div class="heroe-principal">
+      <span class="heroe-cifra" id="h_total">0</span>
+      <div class="heroe-texto">Expedientes en el registro</div>
+      <div class="heroe-periodo" id="h_periodo">&nbsp;</div>
+    </div>
+    <div class="heroe-mini">
+      <div class="mini tramite"><i class="fa-solid fa-hourglass-half"></i><b id="h_tramite">0</b><span>En trámite</span></div>
+      <div class="mini"><i class="fa-solid fa-circle-check"></i><b id="h_concluidos">0</b><span>Concluidos</span></div>
+      <div class="mini"><i class="fa-solid fa-folder-plus"></i><b id="h_nuevos">0</b><span id="h_nuevos_txt">Nuevos este año</span><small id="h_nuevos_ant"></small></div>
+      <div class="mini"><i class="fa-solid fa-scale-balanced"></i><b id="h_cuantia">0</b><span>Cuantía reclamada</span><small id="h_cuantia_n"></small></div>
+      <div class="mini"><i class="fa-solid fa-user-tie"></i><b id="h_letrados">0</b><span>Letrados</span><small>con expedientes en trámite</small></div>
+      <div class="mini con-ayuda" tabindex="0"><i class="fa-solid fa-stopwatch"></i><b id="h_duracion">—</b><span>Duración habitual <i class="fa-regular fa-circle-question ayuda-ico"></i></span><small>de un expediente hasta concluir</small>
+        <div class="ayuda" id="h_duracion_ayuda" role="tooltip"></div></div>
+    </div>
+    <div class="situacion">
+      <div class="situacion-barra" id="h_barra"><span class="s-tramite"></span><span class="s-concluido"></span></div>
+      <div class="situacion-leyenda" id="h_leyenda"></div>
+    </div>
+  </section>
+
+  <!-- Evolución anual (pintarEvolucion en resumen.js) -->
+  <section class="bloque revelar">
+    <div class="bloque-titulo">
+      Evolución anual de expedientes
+      <div class="pildoras" id="evoTipo" role="group" aria-label="Desglose de la evolución">
+        <button type="button" data-v="jur" class="activo">Por jurisdicción</button>
+        <button type="button" data-v="sit">Por situación</button>
+      </div>
+      <span class="ico"><i class="fa-solid fa-chart-column"></i></span>
+    </div>
+    <p class="pista"><i class="fa-solid fa-hand-pointer"></i><span>Pulse una barra o un elemento de cualquier gráfica para filtrar toda la página; vuelva a pulsarlo para quitar el filtro. Con “Ver detalle” se abre la tabla de expedientes con los mismos estados.</span></p>
+    <div class="grafico grafico-alto" id="g_evolucion"></div>
+  </section>
+
+  <!-- Entradas y salidas por año (pintarEntradasSalidas en resumen.js) -->
+  <section class="bloque revelar">
+    <div class="bloque-titulo">
+      Entradas y salidas por año
+      <span class="ico"><i class="fa-solid fa-right-left"></i></span>
+    </div>
+    <p class="pista"><i class="fa-solid fa-circle-info"></i><span>Iniciados: expedientes de cada año del registro. Finalizados: expedientes con fecha de fin en ese año. Si un año salen menos de los que entran, crecen los que quedan en trámite. Esta gráfica no filtra al pulsarla.</span></p>
+    <div class="grafico grafico-medio" id="g_es"></div>
+  </section>
+
+  <!-- Duración de los concluidos: por tramos (filtra) y mediana por materia (pintarDuracion y pintarDuracionMaterias) -->
+  <div class="graficas2">
+    <section class="bloque revelar">
+      <div class="bloque-titulo">Duración de los expedientes concluidos <span class="ico"><i class="fa-solid fa-stopwatch"></i></span></div>
+      <div class="grafico grafico-medio" id="g_dur"></div>
+    </section>
+    <section class="bloque revelar">
+      <div class="bloque-titulo">Duración habitual por materia <span class="contador">(las 12 con más concluidos)</span> <span class="ico"><i class="fa-solid fa-hourglass-end"></i></span></div>
+      <div class="grafico grafico-alto" id="g_durmat"></div>
+    </section>
+  </div>
+
+  <!-- Cuatro gráficas de barras, de dos en dos (pintarJurisdicciones, pintarMaterias, pintarEstados y pintarLetrados).
+       El título del bloque se usa también como nombre del PNG descargado -->
+  <div class="graficas2">
+    <section class="bloque revelar">
+      <div class="bloque-titulo">Expedientes por jurisdicción <span class="ico"><i class="fa-solid fa-landmark"></i></span></div>
+      <div class="grafico grafico-medio" id="g_jur"></div>
+    </section>
+    <section class="bloque revelar">
+      <div class="bloque-titulo">Materias más frecuentes <span class="contador">(las 12 con más expedientes)</span> <span class="ico"><i class="fa-solid fa-tags"></i></span></div>
+      <div class="grafico grafico-alto" id="g_mat"></div>
+    </section>
+    <section class="bloque revelar">
+      <div class="bloque-titulo">Expedientes en trámite por estado <span class="ico"><i class="fa-solid fa-list-check"></i></span></div>
+      <div class="grafico grafico-medio" id="g_est"></div>
+    </section>
+    <section class="bloque revelar">
+      <div class="bloque-titulo">Expedientes en trámite por letrado <span class="ico"><i class="fa-solid fa-user-tie"></i></span></div>
+      <div class="grafico grafico-alto" id="g_let"></div>
+    </section>
+  </div>
+
+  <!-- Nota metodológica y Excel (descargarExcel en resumen.js). Los <li> con id se rellenan desde resumen.js -->
+  <footer class="nota">
+    <div>
+      <b>Nota metodológica</b>
+      <ul>
+        <li>Fuente: <span class="fuente"><span class="n1">Dirección General de los Servicios Jurídicos</span><span class="n1">Servicio Jurídico General</span><span class="n2">Registro de Servicios Jurídicos</span><span class="n3">Gobierno de La Rioja</span></span></li>
+        <li id="n_situacion"></li>
+        <li>"Año" es el año del expediente en el registro. "Cuantía reclamada" suma el importe de los expedientes que lo tienen registrado.</li>
+        <li>El año en curso está incompleto: su barra se compara con años completos.</li>
+        <li id="n_duracion"></li>
+        <li>En la evolución anual, los tramos con muy pocos expedientes se dibujan con una altura mínima para que se vean: la cifra exacta aparece al pasar el ratón por el año.</li>
+        <li id="n_generado"></li>
+      </ul>
+    </div>
+    <button type="button" class="btn-descarga" id="descargar"><i class="fa-solid fa-file-excel"></i> Descargar datos (Excel)</button>
+  </footer>
+
+</div>
+
+</div>
+
+</body>
+</html>

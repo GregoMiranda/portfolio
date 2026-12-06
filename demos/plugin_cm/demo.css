@@ -1,0 +1,42 @@
+/* Barra común de las demostraciones del portfolio (sustituye al menú lateral de los cuadros reales) */
+html, body.demo { margin: 0; height: 100%; overflow: hidden; }
+body.demo { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+
+.demo-barra {
+  position: fixed; inset: 0 0 auto 0; height: 52px; z-index: 1000;
+  display: flex; align-items: center; gap: 18px; padding: 0 18px;
+  background: #0f2742; color: #e9efe6; box-shadow: 0 2px 14px rgba(0, 0, 0, .25);
+  font-size: 14px;
+}
+.demo-volver {
+  display: inline-flex; align-items: center; gap: 8px; color: #c9f07a; text-decoration: none; font-weight: 600;
+  padding: 6px 12px 6px 10px; border-radius: 999px; background: rgba(115, 189, 32, .12); transition: background .2s;
+}
+.demo-volver:hover { background: rgba(115, 189, 32, .24); }
+.demo-titulo { font-weight: 700; letter-spacing: .01em; white-space: nowrap; }
+.demo-pestanas { display: flex; gap: 4px; }
+.demo-pestanas a { color: #b8c6cf; text-decoration: none; padding: 6px 12px; border-radius: 8px; transition: background .2s, color .2s; }
+.demo-pestanas a:hover { color: #fff; background: rgba(255, 255, 255, .08); }
+.demo-pestanas a.actual { color: #fff; background: rgba(255, 255, 255, .14); }
+.demo-aviso {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
+  padding: 5px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+  color: #1d2a07; background: #c9f07a;
+}
+#ajaxContent { position: absolute; top: 52px; left: 0; right: 0; bottom: 0; overflow-x: hidden; overflow-y: auto; scrollbar-width: thin; }
+
+/* Sin contorno de foco al pulsar; el teclado se marca con el fondo */
+.demo-barra a:focus, .demo-barra a:active { outline: none; box-shadow: none; }
+.demo-barra a:focus-visible { background: rgba(255, 255, 255, .2); }
+
+/* Los manuales de uso no van en la demo (sus capturas son del entorno real) */
+.btn-manual, .ay-manual { display: none !important; }
+
+@media (max-width: 860px) {
+  .demo-titulo { display: none; }
+  .demo-aviso span, .demo-volver span { display: none; }
+}
+@media (max-width: 560px) {
+  .demo-aviso { font-size: 0; padding: 7px; }
+  .demo-aviso i { font-size: 14px; }
+}

@@ -1,0 +1,376 @@
+/* Resumen de ayudas de agricultura.
+   Base neutra, con la caja crema del resumen de Transparencia. El verde es solo un acento (la cifra principal, la opción activa y la página actual). El morado marca lo seleccionado.
+   Las fuentes son variables y van en esta carpeta: no se piden a internet.
+   Todo cuelga de .ay2 porque la página se carga dentro de otra (/agricultura/ayudas_agricultura/index.jsp) con estilos globales. */
+
+@font-face { font-family: "Public Sans"; src: url("../fuentes/public-sans-var.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Source Serif 4"; src: url("../fuentes/source-serif-4-var.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
+
+.ay2 {
+  --verde: #3e803c; --verde-osc: #556b2f; --oliva: #495534; --crema: #f8f8d1; --amarillo: #dddc1b; --lima: #73ba1e; --verde-claro: #f2f4ee; --titulo: #2f3a33; --continuo: #27727b;
+  --sel-fuerte: #800080; --sel: #f8f8d1;
+  --banda: radial-gradient(ellipse at center, #cfe3f3 0%, transparent 100%);   /* fondo de las cifras y de la banda de evolución */
+  --fondo: #fff; --linea: #e6e9e2; --tinta: #3a3f38; --gris: #6b6b6b;
+  --fila: 42px;
+  box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; min-height: 100%; padding: 0 20px 20px;
+  background: var(--fondo); color: var(--tinta); font: 400 12px/1.35 "Public Sans", Arial, sans-serif; font-variant-numeric: tabular-nums;
+}
+.ay2 *, .ay2 *::before, .ay2 *::after { box-sizing: border-box; }
+#ajaxContent { background: #fff; scrollbar-width: thin !important; }
+.ay2 button { font-family: inherit; }
+.ay2 :focus-visible { outline: 2px solid var(--sel-fuerte); outline-offset: 1px; }
+.ay2 [hidden] { display: none !important; }
+
+/* ---------- Cifras: un panel como los demás; cuatro totales y las cuatro fuentes de financiación, cada una con su barra fina ---------- */
+.ay-cifras { flex: none; display: flex; align-items: stretch; gap: 0; margin-top: 12px; padding: 9px 4px; background: var(--banda); border: 1px solid #d3d8ce; border-radius: 10px; box-shadow: 0 1px 4px rgba(0,0,0,.05); transition: opacity .2s; }
+.ay-cifras.cargando { opacity: .6; }
+.ay-c { flex: 0 1 auto; display: flex; flex-direction: column; justify-content: center; gap: 1px; min-width: 0; padding: 0 16px; }
+.ay-c span { font-size: 11px; line-height: 1.2; color: var(--gris); white-space: nowrap; }
+.ay-c b { font-size: 19px; line-height: 1.15; font-weight: 600; color: var(--titulo); white-space: nowrap; letter-spacing: -.01em; }
+.ay-c-total b { font-size: 24px; font-weight: 700; color: var(--verde); }
+.ay-c + .ay-c { border-left: 1px solid var(--linea); }
+.ay-c-fuentes { flex: 1 1 auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-left: 8px; border-left: 1px solid #c9cec4; }
+.ay-c-fuente em { font-style: normal; font-weight: 600; color: var(--titulo); margin-left: 3px; }
+.ay-c-fuente b { font-size: 15px; }
+.ay-c-pista { display: block; height: 3px; margin-top: 3px; background: rgba(0,0,0,.09); border-radius: 2px; overflow: hidden; }
+.ay-c-pista i { display: block; height: 100%; background: #5b8db8; border-radius: 2px; transition: width .6s ease; }
+
+
+/* ---------- Filtros ---------- */
+/* El ancho de cada selector se ajusta a su texto: nunca se corta. Si no caben, pasan a otra línea. */
+.ay-filtros { flex: none; position: relative; z-index: 20; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px 10px; }
+.ay-filtro label { display: block; margin: 0 0 2px; font-size: 11px; font-weight: 500; color: var(--gris); white-space: nowrap; }
+.ay-sel { position: relative; }
+.ay-sel-btn { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 84px; width: 100%; height: 30px; padding: 0 9px 0 10px; border: 1px solid #b9c6bc; border-radius: 5px;
+              background: #fff; color: var(--tinta); font-size: 12px; text-align: left; cursor: pointer; white-space: nowrap; }
+.ay-sel-btn:hover { border-color: var(--titulo); }
+.ay-sel-btn i { flex: none; font-size: 9px; color: var(--gris); }
+.ay-sel.activo .ay-sel-btn { border-color: var(--sel-fuerte); background: var(--sel); color: var(--sel-fuerte); font-weight: 600; }
+.ay-sel.activo .ay-sel-btn i { color: var(--sel-fuerte); }
+.ay-sel .t-pop { top: 34px; left: 0; width: max-content; min-width: 100%; max-width: min(520px, calc(100vw - 32px)); padding: 4px 0; }
+.ay-sel .t-pop-busca { margin: 6px 8px; }
+.ay-sel-lista { max-height: 300px; overflow-y: auto; }
+.ay-sel-lista button { display: block; width: 100%; padding: 6px 12px; border: 0; background: none; color: var(--tinta); font-size: 12px; line-height: 1.3; text-align: left; cursor: pointer; }
+.ay-sel-lista button:hover, .ay-sel-lista button:focus { background: var(--verde-claro); outline: none; }
+.ay-sel-lista button.activo { background: var(--sel); color: var(--titulo); font-weight: 600; }
+/* “Pagos hasta” (SelectorFecha): calendario del navegador con el aspecto de los selectores. Sin fecha se lee “Todos”. */
+.ay-fecha { width: 128px; }
+.ay-fecha-in { display: block; width: 100%; height: 30px; padding: 0 26px 0 10px; border: 1px solid #b9c6bc; border-radius: 5px; background: #fff;
+               color: var(--tinta); font: inherit; font-size: 12px; cursor: pointer; }
+.ay-fecha-in:hover { border-color: var(--titulo); }
+.ay-fecha-in:focus, .ay-fecha-in:active { outline: none; box-shadow: none; }
+.ay2 .ay-fecha-in:focus-visible { outline: none; background: var(--verde-claro); }
+.ay-fecha.con-picker .ay-fecha-in::-webkit-calendar-picker-indicator { display: none; }
+/* Sin fecha se ve “Todos”; al entrar en el campo, “dd/mm/aaaa” para poder escribirla */
+.ay-fecha:not(.activo):not(:focus-within) .ay-fecha-in::-webkit-datetime-edit { opacity: 0; }
+.ay-fecha:not(.activo):not(:focus-within) .ay-fecha-in { color: transparent; }
+.ay-fecha:focus-within .ay-fecha-todos { display: none; }
+.ay-fecha-todos { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--tinta); font-size: 12px; pointer-events: none; }
+.ay-fecha-ico { position: absolute; right: 9px; top: 50%; transform: translateY(-50%); font-size: 11px; color: var(--gris); pointer-events: none; }
+.ay-fecha:not(.con-picker) .ay-fecha-ico { display: none; }
+.ay-fecha-borrar { display: none; position: absolute; right: 3px; top: 50%; transform: translateY(-50%); width: 22px; height: 22px; padding: 0; border: 0; border-radius: 11px;
+                   background: none; color: var(--sel-fuerte); font-size: 12px; cursor: pointer; }
+.ay-fecha-borrar:hover { background: var(--sel-fuerte); color: #fff; }
+.ay-fecha-borrar:focus, .ay-fecha-borrar:active { outline: none; box-shadow: none; }
+.ay-fecha.activo .ay-fecha-in { border-color: var(--sel-fuerte); background: var(--sel); color: var(--sel-fuerte); font-weight: 600; }
+.ay-fecha.activo .ay-fecha-todos, .ay-fecha.activo .ay-fecha-ico { display: none; }
+.ay-fecha.activo .ay-fecha-borrar { display: block; }
+.ay-fecha-pop { display: none; position: absolute; z-index: 40; top: calc(100% + 8px); left: 50%; transform: translateX(-50%); width: 270px; padding: 7px 10px;
+                border-radius: 5px; background: var(--verde); color: #fff; font-size: 12px; font-weight: 400; line-height: 1.35; white-space: normal;
+                box-shadow: 0 2px 8px rgba(0,0,0,.18); pointer-events: none; }
+.ay-fecha-pop::before { content: ""; position: absolute; bottom: 100%; left: 50%; margin-left: -6px; border: 6px solid transparent; border-bottom-color: var(--verde); }
+.ay-fecha:hover .ay-fecha-pop { display: block; }
+.ay-fecha:focus-within .ay-fecha-pop { display: none; }           /* no tapa el calendario */
+.ay-quitar-filtros { height: 30px; padding: 0 6px; border: 0; background: none; color: var(--sel-fuerte); font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.ay-quitar-filtros:hover { text-decoration: underline; }
+/* Manual de uso: al final de la fila de filtros, como los botones de descarga */
+.ay2 .ay-manual { margin-left: auto; text-decoration: none; white-space: nowrap; }
+.ay2 .t-excel.ay-manual i { color: #c1232b; }
+.ay-error { flex: none; padding: 8px 12px; background: #fdecea; border-left: 4px solid #b3261e; color: #7c1d17; }
+
+/* ---------- Tabla a todo el ancho y las dos gráficas debajo ---------- */
+.ay-cuerpo { display: flex; flex-direction: column; gap: 16px; }
+.ay-panel { position: relative; display: flex; flex-direction: column; min-height: 0; min-width: 0; background: #fff; border: 1px solid #d3d8ce; border-radius: 10px; box-shadow: 0 1px 4px rgba(0,0,0,.05); }
+/* Mientras llegan datos, se sigue viendo lo anterior y una línea avanza en el borde superior */
+.ay-panel.cargando::before { content: ""; position: absolute; z-index: 5; top: -1px; left: 0; height: 3px; width: 35%; background: var(--oro); border-radius: 3px; animation: ay-carga 1s ease-in-out infinite alternate; }
+@keyframes ay-carga { from { left: 0; } to { left: 65%; } }
+.ay-panel-cab { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 10px 14px 6px; min-height: 40px; }
+.ay-panel-cab h2 { margin: 0; font: 600 16px/1.2 "Source Serif 4", Georgia, serif; color: var(--titulo); white-space: nowrap; }
+.ay-pista { margin: 0 0 0 auto; color: var(--gris); font-size: 12px; }
+.ay-pista i { color: var(--continuo); margin-right: 3px; }
+
+.ay-graficas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto; grid-auto-rows: var(--alto-grafica, 340px); gap: 12px 16px; }
+/* Banda de la evolución: manda en las dos gráficas, así que se ve bien y con todas sus opciones */
+.ay-graficas-cab { grid-column: 1 / -1; grid-row: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 6px 12px; background: var(--banda); border: 1px solid #c3d6e6; border-left: 5px solid #5b8db8; border-radius: 8px; color: #1f3f5b; font-size: 12px; font-weight: 600; }
+.ay-graficas-cab h2 { margin: 0 8px 0 0; font: 600 16px/1.2 "Source Serif 4", Georgia, serif; color: #1f3f5b; }
+.ay-grafica { min-height: 0; }
+.ay-lienzo { position: relative; flex: 1 1 auto; min-height: 0; padding: 0 10px 6px; }
+.ay-chart { position: absolute; inset: 0 10px 6px 10px; }
+.ay-acciones { display: flex; gap: 2px; margin-left: auto; }
+.ay-acciones { align-items: center; }
+.ay-acciones button:not(.t-excel) { width: 26px; height: 26px; border: 0; border-radius: 4px; background: none; color: var(--gris); font-size: 12px; cursor: pointer; }
+.ay-acciones button:not(.t-excel):hover { background: var(--verde-claro); color: var(--titulo); }
+.ay2 .ay-acciones .t-excel { height: 24px; margin-right: 4px; }
+.ay-acciones button.activo:not(.t-excel), .ay-acciones button.activo:not(.t-excel):hover { background: var(--verde); color: #fff; }
+.ay-acciones button i { font-size: 13px; }
+.ay-acciones svg { display: block; width: 15px; height: 15px; margin: auto; fill: none; stroke: currentColor; stroke-width: 4; }
+/* Botones de opción: el mismo control segmentado que Votos / Porcentaje de /elecciones_lr */
+.ay-pildoras, .pildoras { display: inline-flex; padding: 3px; border-radius: 999px; background: #f0f0f0; }
+.ay2 .ay-pildoras button, .ay2 .pildoras button { border: 0; border-radius: 999px; background: transparent; color: #633921; font-size: 12px; font-weight: 600; line-height: 1; padding: 6px 13px; cursor: pointer; transition: background-color .25s, color .25s, box-shadow .25s; }
+.ay2 .ay-pildoras button.activo, .ay2 .pildoras button.activo { background: #fff; color: var(--verde); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 0 0 1px rgba(0,0,0,.06); }
+
+/* La gráfica que muestra la fila seleccionada lleva su mismo color */
+.ay-grafica-sel h2 { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.ay-grafica-sel.con-ayuda { border-color: var(--sel-fuerte); box-shadow: inset 0 3px 0 var(--sel-fuerte); }
+.ay-grafica-sel.con-ayuda h2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; white-space: normal; flex-basis: 100%; order: 3; color: var(--sel-fuerte); font-size: 13px; line-height: 1.2; }
+.ay-quitar { order: 1; height: 24px; padding: 0 8px; border: 1px solid var(--sel-fuerte); border-radius: 12px; background: #fff; color: var(--sel-fuerte); font-size: 11px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.ay-quitar:hover { background: var(--sel-fuerte); color: #fff; }
+.ay-grafica-sel .ay-acciones { order: 2; }
+
+/* Los datos de una gráfica, en su lugar */
+.ay-datos { position: absolute; inset: 0 10px 6px 10px; z-index: 3; display: flex; flex-direction: column; gap: 4px; background: #fff; }
+.ay-datos-tabla { flex: 1 1 auto; min-height: 0; overflow: auto; }
+.ay2 .ay-datos table { width: 100%; border-collapse: collapse; border-spacing: 0; font-size: 11px; }
+.ay2 .ay-datos th, .ay2 .ay-datos td { padding: 3px 6px !important; border: 0; border-bottom: 1px solid var(--linea); background: #fff; color: var(--tinta); font-size: 11px; text-align: right; white-space: nowrap; }
+.ay2 .ay-datos thead th { position: sticky; top: 0; color: var(--titulo); font-weight: 600; white-space: normal; vertical-align: bottom; }
+.ay2 .ay-datos th:first-child { text-align: left; }
+
+/* ---------- Tabla (js/tabla.js) ---------- */
+#ay_tabla { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; position: relative; }
+#ay_tabla .t-cont { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.t-barra { flex: none; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 6px 12px; padding: 0 14px 9px; font-size: 12px; }
+.t-cuenta { color: var(--gris); white-space: nowrap; }
+.t-cuenta b { color: var(--titulo); font-size: 14px; }
+.t-nav { display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--gris); white-space: nowrap; }
+.t-pags { display: flex; gap: 3px; align-items: center; }
+.t-pags button { min-width: 26px; height: 26px; padding: 0 6px; border: 1px solid var(--linea); border-radius: 13px; background: #fff; color: var(--titulo); font-size: 11px; font-weight: 600; cursor: pointer; }
+.t-pags button:hover:not([disabled]) { border-color: var(--titulo); }
+.t-pags button.activo { background: var(--verde); border-color: var(--titulo); color: #fff; }
+.t-pags button[disabled] { opacity: .35; cursor: default; }
+.t-salto { color: var(--gris); }
+.t-acc { justify-self: end; display: flex; align-items: center; gap: 8px; }
+.ay2 .t-excel { display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 10px; border: 0; border-radius: 4px; background: #fff; box-shadow: inset 0 0 0 1px #cfd8c4; color: var(--tinta); font-size: 11px; font-weight: 600; cursor: pointer; }
+.ay2 .t-excel i { color: #1d6f42; font-size: 13px; }
+.ay2 .t-pdf i { color: #c1232b; }
+.ay2 .t-csv i { color: var(--continuo); }
+.ay2 .t-excel:hover { background: #f6f8f1; box-shadow: inset 0 0 0 1px var(--verde); }
+.t-filtros { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 0 12px 6px; }
+.t-chip { display: inline-flex; align-items: center; gap: 6px; max-width: 420px; padding: 2px 9px; border: 1px solid rgba(138,90,0,.4); border-radius: 12px; background: var(--sel); color: var(--sel-fuerte); font-size: 11px; font-weight: 600; cursor: pointer; }
+.t-chip:hover { background: var(--sel-fuerte); color: #fff; }
+.t-borrar { border: 0; background: none; color: var(--sel-fuerte); font-size: 11px; font-weight: 600; text-decoration: underline; cursor: pointer; }
+
+/* Con 10 filas, la tabla mide lo que miden sus filas. Solo en “Todos” se desplaza por dentro, con cabecera y total a la vista, para no alejar las gráficas */
+#ay_tabla.t-todos .tabla-wrap { max-height: calc(var(--fila) * 10 + var(--alto-cab-pie, 96px)); }
+.tabla-wrap { flex: 1 1 auto; min-height: 0; overflow: auto; border-top: 1px solid var(--linea); border-radius: 0 0 9px 9px; scrollbar-width: thin; }
+.ay2 table.t-tabla { width: 100%; min-width: 860px; border-collapse: separate; border-spacing: 0; table-layout: fixed; font-size: var(--letra, 12px); }
+.ay2 table.t-tabla th, .ay2 table.t-tabla td { border: 0; font-size: inherit; }
+/* Anchos fijos: los números nunca se parten; la ayuda se queda con el resto */
+.ay2 .col-g { width: 210px; } .ay2 .col-ben, .ay2 .col-exp { width: 72px; } .ay2 .col-sol { width: 84px; }
+.ay2 .col-ue, .ay2 .col-cof { width: 110px; } .ay2 .col-mapa, .ay2 .col-car, .ay2 .col-adi { width: 96px; } .ay2 .col-tot { width: 128px; }
+.ay2 table.t-tabla thead th { position: sticky; z-index: 2; background: #fafbf6; color: var(--titulo); font-weight: 600; padding: 2px 5px !important; vertical-align: bottom; text-align: center; }
+
+
+.ay2 table.t-tabla .t-cab-grupos th { top: 0; height: 18px; font-size: 11px; color: var(--gris); font-weight: 500; }
+.ay2 table.t-tabla .t-cab-grupos th.grupo { border-bottom: 1px solid #b9c6bc; border-left: 6px solid #fafbf6; border-right: 6px solid #fafbf6; }
+.ay2 table.t-tabla .t-cab th { top: 18px; height: 26px; border-bottom: 2px solid #a9afa4; }
+.ay2 table.t-tabla .izq { text-align: left; }
+.ay2 table.t-tabla .der { text-align: right; }
+.ay2 table.t-tabla th.izq .t-th { justify-content: flex-start; }
+.ay2 table.t-tabla th.der .t-th { justify-content: flex-end; }
+.t-th { display: inline-flex; align-items: center; gap: 2px; width: 100%; }
+.t-ord { padding: 2px 0; border: 0; background: none; color: inherit; font: inherit; line-height: 1.15; cursor: pointer; white-space: nowrap; }
+.t-ord::after { content: "\f0dc"; font-family: "Font Awesome 6 Free", "Font Awesome 5 Free"; font-weight: 900; margin-left: 3px; opacity: .25; font-size: 9px; }
+th.asc .t-ord::after { content: "\f0de"; opacity: 1; }
+th.desc .t-ord::after { content: "\f0dd"; opacity: 1; }
+.t-fil { width: 24px; height: 22px; margin-left: 2px; border: 0; border-radius: 4px; background: #eef0ea; color: var(--titulo); font-size: 10px; cursor: pointer; }
+.t-fil:hover { background: var(--verde-claro); }
+.t-fil.activo { background: var(--sel-fuerte); border-color: var(--sel-fuerte); color: #fff; }
+
+.ay2 table.t-tabla tbody tr { height: var(--fila); }
+.ay2 table.t-tabla td { padding: 2px 5px !important; border-bottom: 1px solid #eef0ea; background: #fff; color: var(--tinta); vertical-align: middle; }
+.ay2 table.t-tabla tr.t-clic { cursor: pointer; }
+.ay2 table.t-tabla tbody tr.t-clic:hover td { background: var(--verde-claro); }
+.ay2 table.t-tabla tr.t-clic:focus-visible { outline: 2px solid var(--sel-fuerte); outline-offset: -2px; }
+.ay2 table.t-tabla td.c-num { white-space: nowrap; padding-right: 10px !important; }
+.ay2 table.t-tabla .t-cab th.der { padding-right: 10px !important; }
+.ay2 table.t-tabla td.c-grupo { padding-left: 16px !important; line-height: 1.2; }
+.ay2 table.t-tabla .t-cab th.c-grupo { padding-left: 16px !important; }
+.ay2 table.t-tabla tbody td.c-grupo { position: relative; }
+.c-grupo .c-punto { position: absolute; left: 5px; top: 50%; width: 4px; height: 18px; margin-top: -9px; border-radius: 2px; }
+/* Los ceros, apagados: lo que cuenta son los importes */
+.c-cero { color: #b9bdb4; }
+.ay2 table.t-tabla td.c-ayuda { font-size: var(--letra-ayuda, 10.5px); line-height: 1.16; overflow-wrap: anywhere; } /* viene en mayúsculas: un punto menos que el resto */
+.c-ayuda b { font-weight: 700; color: var(--titulo); }
+/* Importe total: barra proporcional detrás del número */
+.ay2 table.t-tabla tbody td.c-total { position: relative; }
+.c-barra { position: absolute; right: 0; bottom: 3px; height: 3px; background: #c9d3dc; border-radius: 2px 0 0 2px; }
+.c-total b { position: relative; font-weight: 600; }
+.c-ayuda b { font-weight: 600; }
+
+/* Fila seleccionada */
+.ay2 table.t-tabla tbody tr.marcada td, .ay2 table.t-tabla tbody tr.marcada:hover td { background: var(--sel); color: var(--tinta); font-weight: 600; box-shadow: inset 0 2px 0 var(--sel-fuerte), inset 0 -2px 0 var(--sel-fuerte); }
+.ay2 table.t-tabla tbody tr.marcada td:first-child { box-shadow: inset 3px 0 0 var(--sel-fuerte), inset 0 2px 0 var(--sel-fuerte), inset 0 -2px 0 var(--sel-fuerte); }
+.ay2 table.t-tabla tr.marcada .c-ayuda b { color: var(--sel-fuerte); }
+.ay2 table.t-tabla tr.marcada .c-barra { background: var(--sel-fuerte); }
+
+/* Total, siempre a la vista */
+.ay2 table.t-tabla tfoot td { position: sticky; bottom: 0; z-index: 2; height: 32px; background: #f3f4f0; border-top: 2px solid #a9afa4; border-bottom: 0; font-weight: 700; color: var(--titulo); }
+.ay2 table.t-tabla tfoot tr.t-clic-pie { cursor: pointer; }
+.ay2 table.t-tabla tfoot tr.t-clic-pie:hover td { background: #e9ebe4; }
+.ay-cargando { min-height: 300px; padding: 40px 16px; color: var(--gris); text-align: center; }
+.ay2 table.t-tabla tfoot tr[data-marca="marcada"] td:first-child { box-shadow: inset 3px 0 0 var(--sel-fuerte); }
+.ay2 table.t-tabla tfoot td.c-ayuda { font-weight: 400; }
+.ay2 table.t-tabla .sin-datos { padding: 30px 16px !important; color: var(--gris); text-align: center; white-space: normal; }
+
+/* Desplegables de filtro */
+.ay2 .t-pop { position: absolute; z-index: 50; width: 300px; max-width: calc(100vw - 32px); background: #fff; border: 1px solid #b9c6bc; border-radius: 6px; box-shadow: 0 12px 30px rgba(0,50,35,.2); font-size: 12px; color: var(--tinta); }
+.t-pop-cab { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; border-bottom: 1px solid var(--linea); color: var(--titulo); }
+.t-pop-x { border: 0; background: none; color: var(--gris); font-size: 14px; cursor: pointer; }
+.t-pop-busca { position: relative; margin: 8px 12px 4px; }
+.t-pop-busca i { position: absolute; left: 8px; top: 50%; transform: translateY(-50%); color: var(--titulo); font-size: 11px; }
+.t-pop-busca input { width: 100%; height: 30px; padding: 2px 8px 2px 26px; border: 1px solid #b9c6bc; border-radius: 4px; font-size: 12px; }
+.ay2 .t-pop-busca input:focus, .ay2 .t-pop-busca input:focus-visible { outline: none; border-color: #7d857a; box-shadow: 0 0 0 2px rgba(125,133,122,.2); }
+.t-pop label { display: flex; align-items: flex-start; gap: 8px; margin: 0; padding: 5px 12px; font-size: 12px; font-weight: 400; color: var(--tinta); cursor: pointer; }
+.t-pop label:hover { background: var(--verde-claro); }
+.t-pop label input { margin: 2px 0 0; accent-color: #5f6b60; }
+.t-pop label span { flex: 1; line-height: 1.3; }
+.t-pop label em { font-style: normal; color: var(--gris); font-size: 11px; }
+.t-pop .t-pop-todos { border-bottom: 1px solid var(--linea); font-weight: 600; }
+.t-pop-lista { max-height: 240px; overflow-y: auto; padding: 4px 0; }
+.t-pop-ayuda { padding: 2px 12px 4px; color: var(--gris); font-size: 11px; line-height: 1.35; }
+.t-pop-cuenta { padding: 2px 12px 8px; }
+.t-pop-cuenta b { color: var(--titulo); }
+.t-pop-pie { display: flex; justify-content: space-between; gap: 8px; padding: 8px 12px; border-top: 1px solid var(--linea); }
+.t-pop-pie button { padding: 5px 12px; border-radius: 4px; font-size: 11px; cursor: pointer; }
+.t-pop-limpiar { border: 1px solid #b9c6bc; background: #fff; color: var(--tinta); }
+.t-pop-limpiar[disabled] { opacity: .4; cursor: default; }
+.t-pop-ok { border: 0; background: var(--verde); color: #fff; font-weight: 600; }
+
+/* ---------- Portátil (poca altura): las diez filas y el total caben en la primera pantalla ---------- */
+@media (max-height: 1100px) and (min-width: 1100px) {
+  .ay2 { --alto-cab-pie: 68px; gap: 8px; padding-bottom: 10px; }
+  .ay-cifras { margin-top: 8px; padding: 6px 2px; }
+  .ay-c b { font-size: 16px; }
+  .ay-c-total b { font-size: 20px; }
+  .ay-c-fuente b { font-size: 13px; }
+  .ay-c span { font-size: 10.5px; }
+  /* Cifras en una sola línea baja */
+  /* Filtros */
+  .ay-filtro label { margin-bottom: 0; font-size: 10.5px; }
+  .ay-filtros .ay-sel-btn, .ay-quitar-filtros, .ay-filtros .ay-fecha-in { height: 25px; }
+  .ay-sel .t-pop { top: 28px; }
+  /* Título y barra de la tabla en la misma línea */
+  .ay-cuerpo { gap: 10px; }
+  .ay-panel-tabla .ay-panel-cab { position: absolute; z-index: 1; top: 0; left: 0; min-height: 0; padding: 7px 12px 0; pointer-events: none; flex-wrap: nowrap; }
+  .ay-panel-tabla .ay-panel-cab h2 { font-size: 15px; }
+  .ay-panel-tabla .ay-pista { margin: 0 0 0 112px; font-size: 11px; white-space: nowrap; }
+  .t-barra { padding: 5px 12px 4px 72px; }
+  .t-mostrando { display: none; }
+  .t-pags button { min-width: 23px; height: 23px; }
+  .ay2 .t-excel { height: 23px; }
+  .t-filtros { padding-bottom: 4px; }
+  /* Filas más bajas */
+  .ay2 table.t-tabla .t-cab-grupos th { height: 14px; font-size: 10px; }
+  .ay2 table.t-tabla .t-cab th { top: 14px; height: 22px; }
+  .t-fil { height: 19px; }
+  .ay2 table.t-tabla td.c-grupo { line-height: 1.12; }
+  .ay2 table.t-tabla td.c-ayuda { line-height: 1.12; }
+  /* Dos líneas como máximo, para que las diez filas quepan; el nombre entero, al pasar el ratón */
+  .ay2 table.t-tabla td.c-ayuda .c-recorte { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .ay2 table.t-tabla tfoot td { height: 26px; }
+  .c-grupo .c-punto { height: 18px; margin-top: -9px; }
+  .c-barra { bottom: 2px; height: 3px; }
+  /* Gráficas: más bajas, para verlas enteras junto a la fila pulsada */
+  .ay-graficas { gap: 8px 12px; }
+  .ay-graficas-cab { padding: 3px 10px; }
+  .ay-graficas-cab h2 { font-size: 14px; }
+  .ay2 .ay-pildoras button, .ay2 .pildoras button { padding: 4px 11px; font-size: 11px; }
+  .ay-grafica .ay-panel-cab { padding: 3px 10px 1px; min-height: 28px; }
+  .ay-grafica .ay-panel-cab h2 { font-size: 14px; }
+  .ay-grafica-sel.con-ayuda h2 { font-size: 12px; -webkit-line-clamp: 1; }
+}
+/* Sin sitio para la indicación junto al título en portátiles muy estrechos: va en el título de la tabla al pasar el ratón */
+@media (max-height: 1100px) and (min-width: 1100px) and (max-width: 1279px) {
+  .ay-panel-tabla .ay-pista { display: none; }
+}
+
+/* ---------- Pantallas grandes ---------- */
+@media (min-width: 1700px) {
+  .ay2 .col-g { width: 280px; }
+}
+
+/* ---------- Portátil: columnas de números más justas, para dar más sitio a la ayuda ---------- */
+@media (max-width: 1439px) {
+  .ay2 .col-g { width: 150px; } .ay2 .col-ben, .ay2 .col-exp { width: 54px; } .ay2 .col-sol { width: 66px; }
+  .ay2 .col-ue, .ay2 .col-cof { width: 88px; } .ay2 .col-mapa, .ay2 .col-car, .ay2 .col-adi { width: 76px; } .ay2 .col-tot { width: 100px; }
+}
+
+/* ---------- Tableta apaisada: las cifras de arriba en dos líneas; si la tabla no cabe, se desplaza a los lados ---------- */
+@media (max-width: 1279px) {
+  .ay2 table.t-tabla { min-width: 1040px; }
+  .ay-c { padding: 0 11px; }
+}
+
+/* Pantallas donde las filas salen muy bajas (lo decide ajustarDensidad) */
+.ay2.denso table.t-tabla td { padding: 0 5px !important; }
+.ay2.denso table.t-tabla td.c-grupo { padding-left: 16px !important; }
+
+/* ---------- Tableta y móvil: la franja de color identifica el grupo y la ayuda queda fija si hay que desplazar los números ---------- */
+@media (max-width: 1099px) {
+  .ay2 table.t-tabla { min-width: 924px; }
+  .ay2 .col-g { width: 46px; } .ay2 .col-ay { width: 200px; }
+  /* Ayuda en una línea con puntos suspensivos: el nombre entero sale al pasar el ratón y, al pulsar la fila, en el título de la gráfica */
+  .ay2 table.t-tabla td.c-ayuda .c-recorte { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .ay-grafica-sel.con-ayuda h2 { -webkit-line-clamp: 4; }
+  .ay2 table.t-tabla .t-cab th.c-grupo { padding: 2px 4px !important; }
+  .ay2 table.t-tabla th.c-grupo .t-ord { display: none; }
+  .ay2 table.t-tabla td.c-grupo span:not(.c-punto) { display: none; }
+  .ay2 table.t-tabla td.c-grupo { padding: 0 !important; }
+  .ay2 table.t-tabla tfoot td.c-grupo b { display: block; width: 46px; padding-left: 4px; font-size: 9px; line-height: 1.1; }
+  .ay2 table.t-tabla .c-grupo, .ay2 table.t-tabla .c-ayuda { position: sticky !important; z-index: 1; }
+  .ay2 table.t-tabla .c-grupo { left: 0; }
+  .ay2 table.t-tabla .c-ayuda { left: 46px; box-shadow: 2px 0 0 #e7ece6; }
+  .ay2 table.t-tabla thead th.c-grupo, .ay2 table.t-tabla thead th.c-ayuda, .ay2 table.t-tabla tfoot td.c-grupo, .ay2 table.t-tabla tfoot td.c-ayuda { z-index: 3; }
+  .ay2 table.t-tabla td.c-ayuda { font-size: 10px; }
+  .ay2 table.t-tabla .t-cab-grupos th:first-child { position: sticky; left: 0; z-index: 3; }
+}
+
+/* ---------- Tableta vertical y móvil: gráficas una debajo de otra ---------- */
+@media (max-width: 899px) {
+  .ay-graficas { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 330px; }
+  /* Cifras: los totales arriba y las fuentes debajo */
+  .ay-cifras { flex-wrap: wrap; row-gap: 8px; }
+  .ay-c-fuentes { flex: 1 1 100%; margin-left: 0; border-left: 0; border-top: 1px solid var(--linea); padding-top: 6px; }
+  .t-barra { grid-template-columns: 1fr auto; }
+  .t-nav { grid-column: 1 / -1; grid-row: 2; flex-wrap: wrap; }
+  .t-mostrando { display: none; }
+  .ay-pista { margin-left: 0; flex-basis: 100%; }
+}
+
+/* ---------- Móvil ---------- */
+@media (max-width: 680px) {
+  .ay2 { padding: 0 10px 14px; gap: 10px; }
+  .ay-c { flex: 1 1 42%; padding: 0 8px; }
+  .ay-c + .ay-c { border-left: 0; }
+  .ay-c-total { flex-basis: 100%; }
+  .ay-c-fuentes { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 6px; }
+  .ay-filtros { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ay-filtro-tipo_pago { grid-column: 1 / -1; }
+  /* Las cuatro opciones de año, de dos en dos */
+  .ay-pildoras-anio { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; border-radius: 16px; }
+  .ay2 .ay-pildoras-anio button { padding: 7px 4px; }
+  .ay-filtro .ay-sel-btn { white-space: normal; height: auto; min-height: 30px; }
+  .ay-fecha { width: 100%; }
+  .ay-fecha-pop { width: 240px; }
+  .ay-sel .t-pop { max-width: calc(100vw - 32px); width: calc(100vw - 32px); }
+  /* Desplegables de la columna derecha alineados a la derecha: con “Tipo de pago” (3.º) a lo ancho, son el 2.º y del 5.º en adelante los impares.
+     Depende del orden de AY_CONFIG.filtros (js/config.js). */
+  .ay-filtro:nth-child(2) .t-pop, .ay-filtro:nth-child(2n+5) .t-pop { left: auto !important; right: 0 !important; }
+  .t-acc { flex-wrap: wrap; justify-content: flex-end; }
+  .ay2 .col-ay { width: 150px; }
+  .ay-grafica-sel.con-ayuda h2 { font-size: 13px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ay2 *, .ay2 *::before, .ay2 *::after { animation: none !important; transition: none !important; }
+}
