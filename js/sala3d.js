@@ -1,5 +1,5 @@
 /* =====================================================================================
-   Portfolio · la sala 3D: doce pantallas en círculo con las capturas de los trabajos
+   Portfolio · la sala 3D: trece pantallas en círculo con las capturas de los trabajos
    Se gira arrastrando (con inercia), con las flechas o con el teclado. Cuando no se toca, gira sola, despacio y sin pararse
    Se para con el ratón encima de una pantalla. Pulsar una pantalla lleva a su trabajo en la página.
    Cada pantalla se refleja en un suelo oscuro y la niebla funde las de detrás. Solo se dibuja mientras se ve.
@@ -14,6 +14,7 @@
     { img: "biblioteca_sonrisa_4", t: "Biblioteca de La Rioja en 3D", tipo: "Público · ficha del libro", ir: "biblioteca" },
     { img: "argo_portada", t: "La Rioja en cifras", tipo: "Público · portada", ir: "argo" },
     { img: "elecciones_hemiciclo", t: "Elecciones al Parlamento", tipo: "Público · escaños", ir: "elecciones" },
+    { img: "demo_centros", t: "Panel de centro · evaluación de diagnóstico", tipo: "Demo · datos simulados", ir: "centros" },
     { img: "demo_rsj_resumen", t: "Registro de Servicios Jurídicos", tipo: "Demo · datos simulados", ir: "rsj" },
     { img: "biblioteca_comicteca", t: "Biblioteca 3D · comicteca", tipo: "Público · sala", ir: "biblioteca" },
     { img: "transparencia", t: "Portal de Transparencia", tipo: "Público · indicadores", ir: "transparencia" },
@@ -21,7 +22,7 @@
     { img: "demo_ayudas", t: "Ayudas de agricultura", tipo: "Demo · datos simulados", ir: "ayudas" },
     { img: "elecciones_simulador", t: "Simulador D’Hondt", tipo: "Público · herramienta", ir: "elecciones" },
     { img: "chatbi_respuesta", t: "ChatBI, sin IA", tipo: "Plataforma interna", ir: "plataforma" },
-    { img: "demo_centros", t: "Panel de centro · evaluación de diagnóstico", tipo: "Demo · datos simulados", ir: "centros" },
+    { img: "biblioteca_entrada", t: "Biblioteca 3D · entrada", tipo: "Público · sala", ir: "biblioteca" },
     { img: "informes", t: "Motor de informes", tipo: "Plataforma interna", ir: "plataforma" }
   ];
   var N = PANTALLAS.length, RADIO = 9.2, ANCHO = 3.6, ALTO = ANCHO * 10 / 16, PASO = Math.PI * 2 / N;
