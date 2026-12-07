@@ -1,5 +1,5 @@
 /* =====================================================================================
-   Portfolio · la sala 3D: trece pantallas en círculo con las capturas de los trabajos
+   Portfolio · la sala 3D: catorce pantallas en círculo con las capturas de los trabajos
    Se gira arrastrando (con inercia), con las flechas o con el teclado. Cuando no se toca, gira sola, despacio y sin pararse
    Se para con el ratón encima de una pantalla. Pulsar una pantalla lleva a su trabajo en la página.
    Cada pantalla se refleja en un suelo oscuro y la niebla funde las de detrás. Solo se dibuja mientras se ve.
@@ -21,6 +21,7 @@
     { img: "argo_territorio", t: "La Rioja en cifras · territorio", tipo: "Público · tema", ir: "argo" },
     { img: "demo_ayudas", t: "Ayudas de agricultura", tipo: "Demo · datos simulados", ir: "ayudas" },
     { img: "elecciones_simulador", t: "Simulador D’Hondt", tipo: "Público · herramienta", ir: "elecciones" },
+    { img: "argo_3d", t: "La Rioja en cifras · explorador 3D", tipo: "Público · mapas en relieve", ir: "argo" },
     { img: "chatbi_respuesta", t: "ChatBI, sin IA", tipo: "Plataforma interna", ir: "plataforma" },
     { img: "biblioteca_entrada", t: "Biblioteca 3D · entrada", tipo: "Público · sala", ir: "biblioteca" },
     { img: "informes", t: "Motor de informes", tipo: "Plataforma interna", ir: "plataforma" }
