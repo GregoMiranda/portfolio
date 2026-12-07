@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Panel de centro · Evaluación de diagnóstico · demostración con datos simulados</title>
+<link rel="stylesheet" href="../plugin_cm/fontawesome/free/css/all.min.css">
+<link rel="stylesheet" href="../plugin_cm/demo.css">
+<script src="../plugin_cm/jquery/js/jquery-3.3.1.min.js"></script>
+<script src="js/datos_ficticios.js"></script>
+</head>
+<body id="pagina" class="demo">
+<header class="demo-barra">
+  <a class="demo-volver" href="../../index.html#centros"><i class="fa-solid fa-arrow-left"></i><span>Portfolio</span></a>
+  <div class="demo-titulo">Panel de centro · Evaluación de diagnóstico</div>
+  <nav class="demo-pestanas"><a href="index.html" class="actual" aria-current="page">Panel de centro</a></nav>
+  <div class="demo-aviso" title="Todos los nombres, importes y fechas son simulados. La aplicación es la real."><i class="fa-solid fa-flask"></i> Demostración · datos simulados</div>
+</header>
+<div id="ajaxContent">
+<link rel="stylesheet" href="../plugin_cm/fontawesome/free/css/all.min.css">
+<link rel="stylesheet" href="css/centros.css" type="text/css" />
+
+<script src="../plugin_cm/echarts/echarts.min.js"></script>
+<script src="../plugin_cm/datatables/js/plugins/jszip.min.js"></script>
+<script src="js/excel.js"></script>
+<script src="js/tabla.js"></script>
+<script src="js/config.js"></script>
+<script src="js/niveles.js"></script>
+<script src="js/centros.js"></script>
+<script src="js/informe.js"></script>
+
+<div class="ev ev-cargando" id="ev">
+
+  <!-- Mientras se prepara el informe (se repintan todas las gráficas para fotografiarlas) -->
+  <div class="ev-generando" id="ev-generando" role="status" aria-live="polite" hidden>
+    <div><span class="ev-generando-anillo"></span><b id="ev-generando-titulo">Preparando el informe</b><span id="ev-generando-paso"></span>
+      <span class="ev-generando-barra"><i id="ev-generando-avance"></i></span></div>
+  </div>
+
+  <!-- CABECERA -->
+  <header class="ev-cabecera">
+    <div class="ev-progreso" aria-hidden="true"><span></span></div>
+    <div class="ev-cabecera-texto">
+      <p class="ev-antetitulo">Evaluación de diagnóstico · 2º ESO · Curso 2025/26</p>
+      <h1 class="ev-titulo"><span id="ev-nombre"></span></h1>
+      <ul class="ev-etiquetas" id="ev-etiquetas" aria-label="Características del centro"></ul>
+    </div>
+  </header>
+
+  <!-- SELECTOR DE CENTRO: se lee como una frase (“Panel del centro [nombre]”).
+       Es un buscador: se escribe parte del nombre o de la localidad y se elige de la lista (js/centros.js, EV.buscador).
+       El <select> oculto guarda la lista de centros y el elegido. -->
+  <form class="ev-consulta" onsubmit="return false;" aria-label="Centro">
+    <div class="ev-selector">
+      <label for="ev-centro-buscar">Panel del centro</label>
+      <span class="ev-selector-caja ev-selector-ancho ev-combo">
+        <input id="ev-centro-buscar" type="text" role="combobox" autocomplete="off" spellcheck="false" aria-autocomplete="list" aria-expanded="false"
+               aria-controls="ev-centro-lista" placeholder="Escriba el nombre o la localidad del centro" />
+        <select id="ev-centro" hidden aria-hidden="true" tabindex="-1">
+        </select>
+        <span class="ev-selector-flecha ev-combo-lupa" aria-hidden="true"><svg viewBox="0 0 12 12"><circle cx="5.2" cy="5.2" r="3.4"/><path d="M7.8 7.8l2.6 2.6"/></svg></span>
+        <ul class="ev-combo-lista" id="ev-centro-lista" role="listbox" aria-label="Centros" hidden></ul>
+      </span>
+    </div>
+    <p class="ev-consulta-nota" id="ev-demo-n"></p>
+    <!-- Informe completo del centro: todas las secciones, competencias, factores y temas (js/informe.js) -->
+    <div class="ev-acciones">
+      <button type="button" class="ev-boton ev-boton-pdf" id="ev-pdf" title="Informe completo del centro, maquetado para leer o imprimir"><i class="fa-solid fa-file-pdf"></i> Informe PDF</button>
+      <button type="button" class="ev-boton" id="ev-excel" title="Todas las tablas y gráficas en un libro de Excel"><i class="fa-solid fa-file-excel"></i> Excel completo</button>
+    </div>
+  </form>
+  <script>EV_DEMO_RELLENAR();</script>
+
+  <!-- CIFRAS PRINCIPALES -->
+  <dl class="ev-cifras" id="ev-cifras"></dl>
+
+  <!-- ÍNDICE: fijo arriba al desplazarse -->
+  <nav class="ev-indice-barra" id="ev-indice-barra" aria-label="Secciones">
+    <ul class="ev-indice">
+      <li><a href="#s-nota" aria-current="true">Nota metodológica</a></li>
+      <li><a href="#s-resumen">Resumen</a></li>
+      <li><a href="#s-comparacion">Comparación</a></li>
+      <li><a href="#s-niveles">Niveles</a></li>
+      <li><a href="#s-destrezas">Destrezas</a></li>
+      <li><a href="#s-intervalos">Intervalos</a></li>
+      <li><a href="#s-isec">ISEC</a></li>
+      <li><a href="#s-matlen">Matemáticas y lengua</a></li>
+      <li><a href="#s-contexto">Factores de contexto</a></li>
+      <li><a href="#s-habitos">Hábitos y entorno</a></li>
+    </ul>
+  </nav>
+
+  <div class="ev-aviso" id="ev-aviso" role="alert" hidden></div>
+
+  <!-- NOTA METODOLÓGICA: arriba del todo, para que los equipos directivos sepan de qué son los datos.
+       Los puntos van de lo que más aporta al centro a lo menos (orden pedido por la Consejería). js/informe.js la copia al PDF. -->
+  <section id="s-nota" class="ev-seccion ev-nota">
+    <div class="ev-seccion-cab">
+      <div><h2>Nota metodológica</h2></div>
+    </div>
+    <ul id="ev-nota">
+      <li>% que ha hecho la prueba: estudiantes con puntuación en esa competencia sobre el total del grupo. Cuestionarios: estudiantes que han respondido el cuestionario de contexto.</li>
+      <li>Sin efecto ISEC: puntuación media del centro menos la que corresponde a su ISEC según la recta de regresión de todos los centros, más la media de La Rioja.</li>
+      <li>Las respuestas en blanco no se cuentan en los porcentajes ni en las gráficas; aparecen como “Sin respuesta” en las tablas.</li>
+      <li>Intervalo de confianza al 95 %: media ± 1,96 × desviación típica / √n. Con grupos pequeños el intervalo es ancho: las diferencias dentro de él no son significativas.</li>
+      <li>Niveles: los límites entre niveles se deducen de las puntuaciones de cada nivel en los datos. <button type="button" class="ev-enlace" data-niveles>Qué significa cada nivel</button></li>
+      <li>Fuente: Evaluación de diagnóstico 2º ESO, curso 2025/26. Consejería de Educación · Gobierno de La&nbsp;Rioja.</li>
+      <li id="ev-generado"></li>
+    </ul>
+  </section>
+
+  <!-- 1. RESUMEN -->
+  <section id="s-resumen" class="ev-seccion">
+    <div class="ev-seccion-cab">
+      <div>
+        <h2>Resumen del centro</h2>
+        <p>Estudiantes de cada grupo, porcentaje que ha hecho cada prueba y puntuación media, comparados con La Rioja y con los centros de su zona, de su titularidad y de su modalidad lingüística.</p>
+      </div>
+    </div>
+    <div class="ev-resumen-marco"><table class="ev-resumen" id="t-resumen"></table></div>
+    <p class="ev-leyenda-mini">En los grupos, el total y el sexo del centro: <span class="sube">▲</span> por encima de la media de La Rioja · <span class="baja">▼</span> por debajo</p>
+  </section>
+
+  <!-- 2. COMPARACIÓN -->
+  <section id="s-comparacion" class="ev-seccion">
+    <div class="ev-seccion-cab">
+      <div>
+        <h2>Puntuación media comparada</h2>
+        <p>Puntuación media del centro frente a La Rioja, a los centros de su zona, de su titularidad y de su modalidad lingüística.</p>
+      </div>
+      <div class="ev-segmentos" id="seg-comparacion" role="group" aria-label="Con qué se compara">
+        <button type="button" data-v="todas" aria-pressed="true">Todas</button>
+        <button type="button" data-v="T" aria-pressed="false">La Rioja</button>
+        <button type="button" data-v="Z" aria-pressed="false">Zona</button>
+        <button type="button" data-v="TIT" aria-pressed="false">Titularidad</button>
+        <button type="button" data-v="BIL" aria-pressed="false">Bilingüismo</button>
+      </div>
+    </div>
+    <div class="ev-grafico" id="g-comparacion" style="height:400px"></div>
+  </section>
+
+  <!-- 3. NIVELES -->
+  <section id="s-niveles" class="ev-seccion">
+    <div class="ev-seccion-cab">
+      <div>
+        <h2>Distribución por nivel de competencia</h2>
+        <p>Porcentaje de estudiantes en cada nivel (N1, el más bajo, a N5, el más alto) en La Rioja, en el centro y en cada grupo. <button type="button" class="ev-enlace" data-niveles>Qué significa cada nivel</button></p>
+      </div>
+      <div class="ev-segmentos seg-comp" id="seg-niveles" role="group" aria-label="Competencia"></div>
+    </div>
+    <div class="ev-graficas" id="g-niveles"></div>
+    <div class="ev-tabla" id="tab-niveles"></div>
+  </section>
+
+  <!-- 4. DESTREZAS -->
+  <section id="s-destrezas" class="ev-seccion">
+    <div class="ev-seccion-cab">
+      <div>
+        <h2>Destrezas en lengua castellana y lengua inglesa</h2>
+        <p>Porcentaje medio de preguntas acertadas en comprensión oral (CO), comprensión escrita (CE) y expresión escrita (EE).</p>
+      </div>
+      <div class="ev-segmentos" id="seg-destrezas" role="group" aria-label="Lengua">
+        <button type="button" data-v="CLE" aria-pressed="false">Lengua castellana</button>
+        <button type="button" data-v="CLI" aria-pressed="false">Lengua inglesa</button>
+        <button type="button" data-v="ambas" aria-pressed="true">Las dos</button>
+      </div>
+    </div>
+    <div class="ev-graficas" id="g-destrezas"></div>
+    <div class="ev-tabla" id="tab-destrezas"></div>
+  </section>
+
+  <!-- 5. INTERVALOS DE CONFIANZA -->
+  <section id="s-intervalos" class="ev-seccion">
+    <div class="ev-seccion-cab">
+      <div>
+        <h2>Puntuación media con intervalo de confianza al 95 %</h2>
+        <p>Cada punto es la media; la raya, el intervalo de confianza al 95 %. La franja gris es el intervalo de La Rioja y la barra inferior, los niveles de competencia.</p>
+      </div>
+      <div class="ev-segmentos seg-comp" id="seg-intervalos" role="group" aria-label="Competencia"></div>
+    </div>
+    <div class="ev-graficas" id="g-intervalos"></div>
+  </section>
+
+  <!-- 6. ISEC -->
+  <section id="s-isec" class="ev-seccion">
+    <div class="ev-seccion-cab">
+      <div>
+        <h2>Puntuación media e índice socioeconómico y cultural (ISEC)</h2>
+        <p>Cada punto gris representa un centro educativo y la recta de regresión muestra la relación lineal estimada entre ambas variables. Esta representación permite analizar hasta qué punto las diferencias en el contexto socioeconómico del alumnado están asociadas con diferencias en los resultados académicos de los centros. “Sin efecto ISEC” descuenta lo que se espera de cada centro por su ISEC: muestra cuánto se aleja de lo esperado.</p>
+      </div>
+      <div class="ev-controles">
+        <div class="ev-segmentos seg-comp" id="seg-isec-comp" role="group" aria-label="Competencia"></div>
+        <div class="ev-segmentos" id="seg-isec" role="group" aria-label="Efecto del ISEC">
+          <button type="button" data-v="con" aria-pressed="true">Con efecto ISEC</button>
+          <button type="button" data-v="sin" aria-pressed="false">Sin efecto ISEC</button>
+        </div>
+      </div>
+    </div>
+    <div class="ev-grafico" id="g-isec" style="height:480px"></div>
+  </section>
+
+  <!-- 7. MATEMÁTICAS FRENTE A LENGUA -->
+  <section id="s-matlen" class="ev-seccion">
+    <div class="ev-seccion-cab">
+      <div>
+        <h2>Matemáticas frente a lengua castellana</h2>
+        <p>Puntuación media de cada centro en las dos competencias. Las líneas discontinuas son la media de La Rioja y dividen el gráfico en cuatro cuadrantes.</p>
+      </div>
+      <div class="ev-segmentos" id="seg-matlen" role="group" aria-label="Efecto del ISEC">
+        <button type="button" data-v="con" aria-pressed="true">Con efecto ISEC</button>
+        <button type="button" data-v="sin" aria-pressed="false">Sin efecto ISEC</button>
+      </div>
+    </div>
+    <div class="ev-grafico ev-grafico-cuadrado" id="g-matlen"></div>
+  </section>
+
+  <!-- 8. FACTORES DE CONTEXTO -->
+  <section id="s-contexto" class="ev-seccion">
+    <div class="ev-seccion-cab">
+      <div>
+        <h2>Resultados por factores de contexto</h2>
+        <p class="es-accion">Elija un factor y, si quiere, un grupo. Puntuación media con su intervalo de confianza al 95 %, en el centro (o el grupo) y en La Rioja.</p>
+      </div>
+      <div class="ev-controles">
+        <div class="ev-selector ev-selector-peq">
+          <label for="sel-factor-buscar">Factor</label>
+          <span class="ev-selector-caja ev-combo ev-combo-factor">
+            <input id="sel-factor-buscar" type="text" role="combobox" autocomplete="off" spellcheck="false" aria-autocomplete="list" aria-expanded="false"
+                   aria-controls="sel-factor-lista" placeholder="Escriba para buscar un factor" />
+            <select id="sel-factor" hidden aria-hidden="true" tabindex="-1"></select>
+            <span class="ev-selector-flecha ev-combo-lupa" aria-hidden="true"><svg viewBox="0 0 12 12"><circle cx="5.2" cy="5.2" r="3.4"/><path d="M7.8 7.8l2.6 2.6"/></svg></span>
+            <ul class="ev-combo-lista" id="sel-factor-lista" role="listbox" aria-label="Factores" hidden></ul>
+          </span>
+        </div>
+        <div class="ev-selector ev-selector-peq">
+          <label for="sel-ambito-factor">en</label>
+          <span class="ev-selector-caja"><select id="sel-ambito-factor" class="sel-ambito"></select><span class="ev-selector-flecha" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 4.5l3 3 3-3"/></svg></span></span>
+        </div>
+      </div>
+    </div>
+    <div class="ev-grafico" id="g-contexto" style="height:430px"></div>
+    <div class="ev-tabla" id="tab-contexto"></div>
+  </section>
+
+  <!-- 9. HÁBITOS, ACTITUDES Y ENTORNO -->
+  <section id="s-habitos" class="ev-seccion">
+    <div class="ev-seccion-cab">
+      <div>
+        <h2>Distribución del alumnado: hábitos, actitudes y entorno</h2>
+        <p class="es-accion">Respuestas al cuestionario de contexto. Elija un tema y, si quiere, un grupo.</p>
+      </div>
+      <div class="ev-controles">
+        <div class="ev-selector ev-selector-peq">
+          <label for="sel-tema-buscar">Tema</label>
+          <span class="ev-selector-caja ev-combo ev-combo-factor">
+            <input id="sel-tema-buscar" type="text" role="combobox" autocomplete="off" spellcheck="false" aria-autocomplete="list" aria-expanded="false"
+                   aria-controls="sel-tema-lista" placeholder="Escriba para buscar un tema" />
+            <select id="sel-tema" hidden aria-hidden="true" tabindex="-1"></select>
+            <span class="ev-selector-flecha ev-combo-lupa" aria-hidden="true"><svg viewBox="0 0 12 12"><circle cx="5.2" cy="5.2" r="3.4"/><path d="M7.8 7.8l2.6 2.6"/></svg></span>
+            <ul class="ev-combo-lista" id="sel-tema-lista" role="listbox" aria-label="Temas" hidden></ul>
+          </span>
+        </div>
+        <div class="ev-selector ev-selector-peq">
+          <label for="sel-ambito-tema">en</label>
+          <span class="ev-selector-caja"><select id="sel-ambito-tema" class="sel-ambito"></select><span class="ev-selector-flecha" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 4.5l3 3 3-3"/></svg></span></span>
+        </div>
+      </div>
+    </div>
+    <div class="ev-indice-tema" id="ind-tema" hidden></div>
+    <div class="ev-grafico" id="g-habitos" style="height:420px"></div>
+    <div class="ev-tabla" id="tab-habitos"></div>
+  </section>
+
+  <!-- DESCRIPCIÓN DE LOS NIVELES (ventana emergente): el contenido está en js/niveles.js -->
+  <dialog class="ev-dialogo" id="ev-niveles" aria-labelledby="ev-niveles-titulo">
+    <div class="ev-dialogo-cab">
+      <div>
+        <h2 id="ev-niveles-titulo">Descripción de los niveles de competencia</h2>
+        <p id="ev-niveles-intro"></p>
+      </div>
+      <button type="button" class="ev-dialogo-cerrar" data-cerrar aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="ev-segmentos" id="seg-niveles-desc" role="tablist" aria-label="Competencia"></div>
+    <div class="ev-dialogo-cuerpo" id="ev-niveles-cuerpo"></div>
+  </dialog>
+</div>
+
+</div>
+
+</body>
+</html>

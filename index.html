@@ -94,7 +94,7 @@
       </div>
       <ul class="indice-trabajos revelar retraso-2">
         <li><a href="#biblioteca"><b>4</b><span><strong>Aplicaciones públicas</strong>Acceso libre desde cualquier dispositivo</span></a></li>
-        <li><a href="#rsj"><b>2</b><span><strong>Cuadros de mando internos</strong>Para probar aquí, con datos simulados</span></a></li>
+        <li><a href="#centros"><b>3</b><span><strong>Cuadros de mando internos</strong>Para probar aquí, con datos simulados</span></a></li>
         <li><a href="#plataforma"><b>3</b><span><strong>Herramientas de la plataforma</strong>Informes, ChatBI y análisis libre</span></a></li>
       </ul>
     </div>
@@ -196,10 +196,42 @@
       </div>
     </article>
 
-    <!-- 04 Transparencia -->
-    <article class="trabajo al-reves" id="transparencia">
+    <!-- 04 Panel de centro (demo) -->
+    <article class="trabajo al-reves" id="centros">
       <div class="trabajo-texto revelar">
-        <div class="trabajo-num">04 <span class="sello sello-publico">Público</span></div>
+        <div class="trabajo-num">04 <span class="sello sello-demo"><svg width="12" height="12"><use href="#i-matraz"/></svg> Demo · datos simulados</span></div>
+        <h3>Panel de centro · Evaluación de diagnóstico<small>Los resultados de 2º ESO para cada equipo directivo</small></h3>
+        <p>Cada equipo directivo ve los resultados de su centro en la evaluación de diagnóstico, grupo a grupo, comparados con La&nbsp;Rioja y con los centros de su zona, de su titularidad y de su modalidad lingüística. Se entra con el certificado digital y cada director ve solo su centro. La demo usa el código real con unos 2.000 estudiantes inventados en 26 centros imaginarios.</p>
+        <ul class="puntos">
+          <li><b>Ningún dato de estudiantes sale del servidor:</b> solo viajan recuentos y sumas, y las medias, los intervalos de confianza y los niveles se calculan en el navegador.</li>
+          <li><b>Sin efecto ISEC:</b> la recta de regresión de todos los centros descuenta el nivel socioeconómico del alumnado y muestra cuánto se aleja cada centro de lo esperado.</li>
+          <li>Niveles N1 a N5, destrezas de lengua e inglés, factores de contexto y cuestionario de hábitos y satisfacción, con filtro por grupo.</li>
+          <li><b>Informe PDF de 45 páginas</b> maquetado en el navegador con la tipografía Riojana, y un Excel con todas las tablas.</li>
+        </ul>
+        <ul class="tecnicas"><li>JSP</li><li>Oracle</li><li>ECharts</li><li>Estadística</li><li>pdfmake</li><li>Excel en el navegador</li></ul>
+        <div class="acciones">
+          <a class="boton boton-oscuro" href="demos/centros/index.html">Probar la demo <svg><use href="#i-flecha"/></svg></a>
+        </div>
+      </div>
+      <div class="escaparate revelar retraso-1">
+        <div class="marco" data-galeria="centros" data-src="img/captura/demo_centros.jpg" data-pie="Panel de un centro: cifras principales frente a La&nbsp;Rioja (datos simulados)">
+          <div class="marco-barra"><i></i><i></i><i></i><span>Demostración · datos simulados</span></div>
+          <img src="img/captura/demo_centros.jpg" alt="Panel de centro con datos simulados" loading="lazy">
+        </div>
+        <div class="tira" data-galeria="centros">
+          <button type="button" data-src="img/captura/demo_centros_niveles.jpg" data-pie="Distribución por nivel de competencia: La&nbsp;Rioja, el centro y cada grupo"><img src="img/captura/demo_centros_niveles.jpg" alt="Niveles de competencia" loading="lazy"></button>
+          <button type="button" data-src="img/captura/demo_centros_isec.jpg" data-pie="Puntuación media frente al índice socioeconómico y cultural (ISEC)"><img src="img/captura/demo_centros_isec.jpg" alt="Puntuación frente a ISEC" loading="lazy"></button>
+          <button type="button" data-src="img/captura/demo_centros_habitos.jpg" data-pie="Cuestionario de contexto: satisfacción con el centro"><img src="img/captura/demo_centros_habitos.jpg" alt="Satisfacción con el centro" loading="lazy"></button>
+          <button type="button" data-src="img/captura/demo_centros_pdf.jpg" data-pie="Informe PDF del centro, generado en el navegador"><img src="img/captura/demo_centros_pdf.jpg" alt="Informe PDF" loading="lazy"></button>
+        </div>
+        <div class="pie-tira"><span>Niveles</span><span>ISEC</span><span>Satisfacción</span><span>Informe PDF</span></div>
+      </div>
+    </article>
+
+    <!-- 05 Transparencia -->
+    <article class="trabajo" id="transparencia">
+      <div class="trabajo-texto revelar">
+        <div class="trabajo-num">05 <span class="sello sello-publico">Público</span></div>
         <h3>Portal de Transparencia<small>Indicadores de publicidad activa</small></h3>
         <p>El estado de la publicidad activa del Gobierno de un vistazo: qué se publica, quién lo publica y si está al día. Las tarjetas filtran el catálogo y las gráficas. Cada indicador tiene su ficha con fechas, periodicidad, evolución y documentos.</p>
         <ul class="puntos">
@@ -220,10 +252,10 @@
       </div>
     </article>
 
-    <!-- 05 RSJ (demo) -->
-    <article class="trabajo" id="rsj">
+    <!-- 06 RSJ (demo) -->
+    <article class="trabajo al-reves" id="rsj">
       <div class="trabajo-texto revelar">
-        <div class="trabajo-num">05 <span class="sello sello-demo"><svg width="12" height="12"><use href="#i-matraz"/></svg> Demo · datos simulados</span></div>
+        <div class="trabajo-num">06 <span class="sello sello-demo"><svg width="12" height="12"><use href="#i-matraz"/></svg> Demo · datos simulados</span></div>
         <h3>Registro de Servicios Jurídicos<small>Cuadro de mando interno para los Servicios Jurídicos</small></h3>
         <p>Todos los pleitos de la Comunidad en una pantalla. El resumen tiene gráficas que filtran toda la página al pulsarlas. El detalle muestra cada expediente con su ficha, sus partes y sus documentos. La demo usa el código real, con un servidor simulado que inventa los expedientes en tu navegador.</p>
         <ul class="puntos">
@@ -248,10 +280,10 @@
       </div>
     </article>
 
-    <!-- 06 Ayudas agricultura (demo) -->
-    <article class="trabajo al-reves" id="ayudas">
+    <!-- 07 Ayudas agricultura (demo) -->
+    <article class="trabajo" id="ayudas">
       <div class="trabajo-texto revelar">
-        <div class="trabajo-num">06 <span class="sello sello-demo"><svg width="12" height="12"><use href="#i-matraz"/></svg> Demo · datos simulados</span></div>
+        <div class="trabajo-num">07 <span class="sello sello-demo"><svg width="12" height="12"><use href="#i-matraz"/></svg> Demo · datos simulados</span></div>
         <h3>Ayudas de agricultura<small>Cuadro para la dirección de Agricultura</small></h3>
         <p>Cuánto se paga, a cuántos beneficiarios y de dónde sale el dinero: Unión Europea, Ministerio o Comunidad. Pulsas una ayuda y su evolución aparece debajo. Se usa en cualquier pantalla, desde el portátil del despacho al móvil.</p>
         <ul class="puntos">

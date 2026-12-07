@@ -10,13 +10,13 @@ Basta con abrir `index.html` con doble clic: no hace falta servidor. También se
 
 - `index.html`, `css/`, `js/`: la página. Las escenas 3D están en `js/mapa3d.js` (portada) y `js/sala3d.js` (carrusel).
 - `img/captura/`, `video/`: capturas y vídeo de la biblioteca 3D.
-- `demos/`: RSJ y ayudas de agricultura con el código real de los cuadros y **datos ficticios** (servidor simulado en el navegador).
+- `demos/`: RSJ, ayudas de agricultura y el panel de centros de la evaluación de diagnóstico con el código real de los cuadros y **datos ficticios** (servidor simulado en el navegador).
 - `datos/rioja.json`: municipios simplificados con su población.
 - `_fuentes/`: generadores. No hace falta publicarlos.
 
 ## Regenerar
 
-    python _fuentes/construir_demos.py   # vuelve a copiar el código de rsj y ayudas_agricultura a demos/
+    python _fuentes/construir_demos.py   # vuelve a copiar el código de rsj, ayudas_agricultura y educacion_evaluacion/centros a demos/
     python _fuentes/construir_mapa.py    # vuelve a generar datos/rioja.json desde argo/geo
 
     python _fuentes/construir_sin_servidor.py   # mapa, fuentes y capturas del carrusel incrustados (doble clic)
