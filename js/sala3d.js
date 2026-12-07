@@ -21,7 +21,7 @@
     { img: "demo_ayudas", t: "Ayudas de agricultura", tipo: "Demo · datos simulados", ir: "ayudas" },
     { img: "elecciones_simulador", t: "Simulador D’Hondt", tipo: "Público · herramienta", ir: "elecciones" },
     { img: "chatbi_respuesta", t: "ChatBI, sin IA", tipo: "Plataforma interna", ir: "plataforma" },
-    { img: "biblioteca_entrada", t: "Biblioteca 3D · entrada", tipo: "Público · sala", ir: "biblioteca" },
+    { img: "demo_centros", t: "Panel de centro · evaluación de diagnóstico", tipo: "Demo · datos simulados", ir: "centros" },
     { img: "informes", t: "Motor de informes", tipo: "Plataforma interna", ir: "plataforma" }
   ];
   var N = PANTALLAS.length, RADIO = 9.2, ANCHO = 3.6, ALTO = ANCHO * 10 / 16, PASO = Math.PI * 2 / N;
